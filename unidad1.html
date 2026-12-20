@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Unidad I: Energía — Fundamentos, Matriz Global y Problemática</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tag-warm: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b86e00;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Header & Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Editorial typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 66ch;
+    }
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      max-width: 34ch;
+    }
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+    .prose {
+      max-width: 65ch;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Index Navigation Strip */
+    .toc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      border-color: var(--secondary);
+      background: var(--surface-container);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .toc-label {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Figure cards & KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card--compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value--accent {
+      color: var(--secondary);
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Section wrapper */
+    .chapter {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Asymmetric split layout for text + interactive / visual */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout--balanced {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Aside / methodology boxes */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+    .aside-box p, .aside-box ul {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .aside-box ul {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Index items */
+    .index-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .index-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .index-item-head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .index-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .index-desc {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Interactive Controls & Buttons */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-muted);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn[aria-pressed="true"],
+    .btn--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--secondary-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Tag chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tag-warm);
+      color: var(--tertiary);
+    }
+    .tag--pine {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag--slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Conversion Funnel Visual (Section 01) */
+    .funnel-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .funnel-stages {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .funnel-step {
+      display: grid;
+      grid-template-columns: minmax(120px, 160px) minmax(0, 1fr) 72px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .funnel-step-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .funnel-step-sub {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+    .funnel-track {
+      height: 22px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      display: flex;
+    }
+    .funnel-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .funnel-fill--useful {
+      background: var(--data-3);
+    }
+    .funnel-fill--loss {
+      background: var(--data-4);
+      opacity: 0.35;
+    }
+    .funnel-pct {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .funnel-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-muted);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .toggle-pill input {
+      accent-color: var(--secondary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    /* Charts */
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0 0 0.2rem;
+      color: var(--on-surface);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      height: 340px;
+    }
+    .chart-wrap--tall {
+      min-height: 360px;
+      height: 370px;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.92rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.data-table th.num,
+    table.data-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.data-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    /* Formas de energia interactive cards */
+    .energy-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .energy-form-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .energy-form-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .energy-form-card h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0;
+    }
+    .energy-form-card p {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Comparison 2-col regime grid */
+    .regime-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .regime-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--data-4);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .regime-card--modern {
+      border-top-color: var(--data-1);
+    }
+    .regime-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .regime-list li {
+      font-size: 0.9375rem;
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+
+    /* Self-check quiz block */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-q {
+      font-weight: 600;
+      font-size: 0.975rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      font-weight: 500;
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+    .quiz-opt--correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt--wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .sources-footer h3 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .sources-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    /* Container queries for card internals */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .funnel-step {
+        grid-template-columns: 1fr 64px;
+      }
+      .funnel-step-name {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Scroll reveal subtle transition */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 860px) {
+      .split-layout,
+      .split-layout--balanced {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .chart-wrap {
+        min-height: 280px;
+        height: 290px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- APERTURA / DOSSIER HERO -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">Unidad I · Energía</span>
+        <span class="dossier-meta">Capacidad: Comprende el concepto de energía, sus formas y la problemática asociada</span>
+      </div>
+
+      <h1 class="title">Anatomía de la energía global: fundamentos físicos, matriz mundial y transición</h1>
+      <p class="standfirst">
+        La energía es la capacidad física para realizar trabajo o transferir calor, pero su aprovechamiento define la economía, la geopolítica y el equilibrio climático. Mientras los combustibles fósiles aún aportan el 86% de la energía primaria mundial, la generación eléctrica cruzó en 2025 un umbral histórico: las renovables superaron por primera vez al carbón.
+      </p>
+
+      <nav class="toc-strip" aria-label="Índice de la Unidad I">
+        <a class="toc-link" href="#sec-01">
+          <span class="toc-num">01</span>
+          <span class="toc-label">Concepto y formas de energía</span>
+        </a>
+        <a class="toc-link" href="#sec-02">
+          <span class="toc-num">02</span>
+          <span class="toc-label">Problemática de las fuentes</span>
+        </a>
+        <a class="toc-link" href="#sec-03">
+          <span class="toc-num">03</span>
+          <span class="toc-label">Oferta y demanda mundial</span>
+        </a>
+        <a class="toc-link" href="#sec-04">
+          <span class="toc-num">04</span>
+          <span class="toc-label">Prospectiva energética 2050</span>
+        </a>
+        <a class="toc-link" href="#sec-05">
+          <span class="toc-num">05</span>
+          <span class="toc-label">Impactos ambientales y ACV</span>
+        </a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="figure-card figure-card--compact">
+          <span class="kpi-label">Suministro primario fósil</span>
+          <div class="kpi-value">86,2%</div>
+          <p class="kpi-note">Petróleo (33,5%), carbón (27,6%) y gas natural (25,1%) aún dominan la energía primaria total en un sistema en expansión.</p>
+        </div>
+        <div class="figure-card figure-card--compact">
+          <span class="kpi-label">Hito eléctrico renovable (2025)</span>
+          <div class="kpi-value kpi-value--accent">33,8%</div>
+          <p class="kpi-note">Primera vez en la historia moderna que las renovables superan al carbón (&lt;33%). La energía solar cubrió el 75% de la nueva demanda.</p>
+        </div>
+        <div class="figure-card figure-card--compact">
+          <span class="kpi-label">Consumo medio mundial</span>
+          <div class="kpi-value">1,7 kW/hab</div>
+          <p class="kpi-note">Promedio global (~12 TW en 7.000 M hab.) frente a ~6 kW/hab en países industrializados y &lt;0,5 kW/hab en el 75% del planeta.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 01: FORMAS DE ENERGÍA Y CONVERSIÓN -->
+    <section id="sec-01" class="chapter reveal">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">01 · Fundamentos</span>
+          <span class="dossier-meta">Formas de energía y leyes de la termodinámica</span>
+        </div>
+        <h2 class="section-heading">La energía se conserva en cantidad, pero pierde calidad útil en cada transformación</h2>
+        <p class="section-deck">
+          De la energía primaria almacenada en la naturaleza a la energía útil que demanda el usuario final, el diseño energético busca reducir pasos de conversión o recuperar calor residual.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose">
+          <p>
+            En física e ingeniería, la energía se define como la <strong>capacidad de un sistema para realizar un trabajo por medios mecánicos o transferir calor por medios no mecánicos</strong>. Conforme al Primer Principio de la Termodinámica, no se crea ni se destruye, sino que se transforma constantemente entre distintas manifestaciones. Sin embargo, el Segundo Principio impone un límite asimétrico: aunque todas las formas de energía pueden convertirse íntegramente en calor, transformar calor en trabajo mecánico implica siempre una pérdida inevitable disipada al ambiente.
+          </p>
+          <p>
+            Desde el punto de vista operativo, resulta esencial distinguir tres eslabones en la cadena energética: la <strong>energía primaria</strong> (recurso tal como se extrae o capta de la naturaleza: radiación solar, viento, petróleo, carbón, uranio o caídas de agua), la <strong>energía secundaria o intermedia</strong> (electricidad, vapor, combustibles refinados) y la <strong>energía útil o final</strong> (iluminación, fuerza motriz o climatización).
+          </p>
+          <div class="aside-box">
+            <p class="aside-box-title">Potencial vs. Cinética: las dos grandes familias</p>
+            <ul>
+              <li><strong>Energía Potencial (almacenada):</strong> Química (enlaces moleculares en fósiles, biomasa e hidrógeno), Nuclear (cohesión de nucleones en fisión/fusión), Gravitatoria (<em>E<sub>p</sub> = m·g·h</em>, base hidráulica) y Elástica.</li>
+              <li><strong>Energía Cinética (en movimiento):</strong> Mecánica macroscópica (<em>E<sub>k</sub> = ½·m·v²</em>, viento y turbinas), Térmica (vibración molecular o calor), Eléctrica (flujo de cargas, la más versátil para transporte) y Radiante o Electromagnética (fotones solares).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SIMULADOR DE CONVERSIÓN ENERGÉTICA -->
+        <div class="figure-card card-wrapper">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Simulador del embudo termodinámico</h3>
+              <p class="chart-subtitle">Rendimiento por cadena de conversión (base = 100 unidades de energía primaria)</p>
+            </div>
+            <span class="tag tag--slate" id="conv-badge">Ciclo térmico</span>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Selecciona una arquitectura de generación</span>
+            <div class="control-row" role="group" aria-label="Rutas de conversión energética">
+              <button type="button" class="btn" id="btn-conv-thermal" aria-pressed="true" onclick="selectConversion('thermal')">Térmica Rankine</button>
+              <button type="button" class="btn" id="btn-conv-ccgt" aria-pressed="false" onclick="selectConversion('ccgt')">Ciclo Combinado</button>
+              <button type="button" class="btn" id="btn-conv-pv" aria-pressed="false" onclick="selectConversion('pv')">Solar Fotovoltaica</button>
+              <button type="button" class="btn" id="btn-conv-hydro" aria-pressed="false" onclick="selectConversion('hydro')">Hidro / Eólica</button>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <label class="toggle-pill" id="chp-toggle-label">
+              <input type="checkbox" id="chk-chp" onchange="toggleChp(this.checked)">
+              <span>Activar Cogeneración (CHP): aprovechar calor residual</span>
+            </label>
+          </div>
+
+          <div class="funnel-diagram" id="funnel-diagram">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Catálogo de formas de energía -->
+      <div>
+        <h3 class="sub-heading">Taxonomía operativa de las formas de energía en ingeniería</h3>
+        <div class="energy-tabs-grid" style="margin-top: var(--space-sm);">
+          <div class="energy-form-card">
+            <span class="energy-form-badge">Movimiento y posición</span>
+            <h4>Mecánica</h4>
+            <p>Asociada al movimiento (cinética) o posición en un campo de fuerzas (potencial). Es la etapa previa al generador eléctrico en turbinas de vapor, agua o viento.</p>
+          </div>
+          <div class="energy-form-card">
+            <span class="energy-form-badge">Vibración molecular</span>
+            <h4>Térmica</h4>
+            <p>Estado de agitación de átomos y moléculas. Base de calderas y ciclos termodinámicos; considerada de «alta calidad» a alta temperatura y de «baja calidad» a baja temperatura.</p>
+          </div>
+          <div class="energy-form-card">
+            <span class="energy-form-badge">Flujo de electrones</span>
+            <h4>Eléctrica</h4>
+            <p>Forma intermedia más flexible para transmitir, distribuir y controlar energía a gran escala, con rendimientos superiores al 90% en máquinas rotativas.</p>
+          </div>
+          <div class="energy-form-card">
+            <span class="energy-form-badge">Enlaces atómicos</span>
+            <h4>Química</h4>
+            <p>Almacenada en combustibles fósiles, biomasa o hidrógeno. Se libera por combustión o de manera directa y continua en pilas electroquímicas de combustible.</p>
+          </div>
+          <div class="energy-form-card">
+            <span class="energy-form-badge">Ondas electromagnéticas</span>
+            <h4>Radiante (Solar)</h4>
+            <p>No requiere soporte material para propagarse. Cada año la Tierra recibe del Sol unas 4.000 veces la energía consumida por la civilización humana.</p>
+          </div>
+          <div class="energy-form-card">
+            <span class="energy-form-badge">Subsuelo y núcleo</span>
+            <h4>Nuclear y Geotérmica</h4>
+            <p>La fisión libera energía de cohesión subatómica con cero CO<sub>2</sub> operativo; la geotermia aprovecha gradientes térmicos terrestres de alta y baja entalpía.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: PROBLEMÁTICA ASOCIADA CON LAS FUENTES -->
+    <section id="sec-02" class="chapter reveal">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">02 · Problemática</span>
+          <span class="dossier-meta">Límites de los fósiles, geopolítica de materiales y retos de integración</span>
+        </div>
+        <h2 class="section-heading">Del agotamiento de capital fósil a las tensiones de minerales críticos y redes</h2>
+        <p class="section-deck">
+          Sustituir combustibles finitos por flujos renovables resuelve el agotamiento geológico y reduce emisiones, pero traslada la vulnerabilidad hacia las cadenas de materiales, la transmisión eléctrica y el almacenamiento.
+        </p>
+      </div>
+
+      <div class="prose">
+        <p>
+          La ingeniería energética diferencia entre <strong>capital energético</strong> —fuentes no renovables de origen terrestre almacenadas durante millones de años (carbón, petróleo, gas natural y uranio), finitas y de distribución geográfica desigual— y <strong>renta energética</strong> —fuentes renovables alimentadas por el flujo continuo del Sol y los ciclos naturales—. El modelo industrial del último siglo y medio quemó capital fósil a una velocidad millones de veces superior a su tasa de formación, generando cuatro fallas estructurales: agotamiento progresivo, emisión masiva de gases de efecto invernadero (GEI), contaminación local de aire, agua y suelo, y profunda desigualdad de acceso.
+        </p>
+        <p>
+          Al mismo tiempo, la transición no está exenta de fricciones. Las fuentes renovables variables (solar y eólica) presentan intermitencia temporal y desfase entre los picos de generación (mediodía solar) y los picos de demanda (mañana y noche). Sin infraestructura de red suficiente ni almacenamiento, los excedentes se pierden mediante <strong>vertimientos (<em>curtailment</em>)</strong>: solo en América Latina y el Caribe, los vertimientos provocaron pérdidas cercanas a los <strong>USD 8.413 millones en 2025</strong>.
+        </p>
+      </div>
+
+      <!-- 4 Fallas / Retos en grid numerado -->
+      <ul class="index-list">
+        <li class="index-item">
+          <div class="index-item-head">
+            <span class="index-num">01</span>
+            <h3 class="index-title">Concentración geográfica y crisis</h3>
+          </div>
+          <p class="index-desc">Más de la mitad de las reservas convencionales de petróleo se concentran en Oriente Medio y más del 60% del carbón en EE. UU., ex-URSS y China. En 1973, la crisis petrolera disparó el barril de USD 2,59 a USD 27,00, evidenciando la vulnerabilidad importadora.</p>
+        </li>
+        <li class="index-item">
+          <div class="index-item-head">
+            <span class="index-num">02</span>
+            <h3 class="index-title">Desigualdad de potencia per cápita</h3>
+          </div>
+          <p class="index-desc">Mientras los países industrializados promedian ~6 kW por habitante, el 75% de la población mundial no alcanza 0,5 kW/hab y más de 500 millones de personas viven con menos de 0,1 kW/hab.</p>
+        </li>
+        <li class="index-item">
+          <div class="index-item-head">
+            <span class="index-num">03</span>
+            <h3 class="index-title">Conflictos en minerales críticos</h3>
+          </div>
+          <p class="index-desc">En el cuadrilátero del litio sudamericano (Argentina, Bolivia, Chile y Perú), conflictos socioambientales por uso de agua y falta de transparencia han derivado en la cancelación o suspensión del 50% de los proyectos mineros.</p>
+        </li>
+        <li class="index-item">
+          <div class="index-item-head">
+            <span class="index-num">04</span>
+            <h3 class="index-title">Exposición climática de las redes</h3>
+          </div>
+          <p class="index-desc">Según IRENA y la AIE, el 25% de las redes eléctricas mundiales están expuestas a tormentas severas, el 20% a alto riesgo de incendios forestales y el 14% de la capacidad hidroeléctrica a ciclones tropicales.</p>
+        </li>
+      </ul>
+
+      <!-- Comparador Geopolítico Siglo XX vs Siglo XXI -->
+      <div class="regime-grid">
+        <div class="regime-card">
+          <span class="tag">Régimen del Siglo XX</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">Intensivo en combustibles</h3>
+          <ul class="regime-list">
+            <li><strong>Modelo físico:</strong> Extracción y quema continua de hidrocarburos líquidos y gaseosos.</li>
+            <li><strong>Dependencia logística:</strong> El 40% de toda la carga marítima global son combustibles fósiles y el 99% del transporte marítimo internacional depende del petróleo.</li>
+            <li><strong>Vulnerabilidad geopolítica:</strong> Control de rutas y estrechos marítimos críticos (ej. Estrecho de Ormuz) y volatilidad de precios en tiempo real.</li>
+          </ul>
+        </div>
+
+        <div class="regime-card regime-card--modern">
+          <span class="tag tag--slate">Régimen del Siglo XXI</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">Intensivo en materiales y red</h3>
+          <ul class="regime-list">
+            <li><strong>Modelo físico:</strong> Extracción única de metales (litio, cobalto, níquel, cobre) para construir infraestructura estática de larga vida útil.</li>
+            <li><strong>Geopolítica industrial:</strong> La ventaja estratégica se traslada al dominio de la refinación metalúrgica, manufactura de baterías y patentes tecnológicas.</li>
+            <li><strong>Desafío operativo:</strong> Alta inversión inicial de capital, electrificación de sectores y necesidad de flexibilidad mediante interconexiones y almacenamiento.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: OFERTA Y DEMANDA MUNDIAL DE ENERGÍA -->
+    <section id="sec-03" class="chapter reveal">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">03 · Oferta y Demanda</span>
+          <span class="dossier-meta">Estructura energética, brecha regional y el punto de inflexión de 2025</span>
+        </div>
+        <h2 class="section-heading">La paradoja de la transición: récords renovables frente a una demanda agregada en expansión</h2>
+        <p class="section-deck">
+          Aunque los combustibles fósiles aún sostienen el 86,2% de la energía primaria total, el sector eléctrico vivió en 2025 una ruptura histórica impulsada por la solar y las baterías.
+        </p>
+      </div>
+
+      <div class="prose">
+        <p>
+          Al observar la <strong>energía primaria total</strong> (que incluye transporte, calor industrial y edificios además de electricidad), el mundo sigue impulsado por el petróleo (201,0 EJ; 33,5%, con un récord de 106,5 millones de barriles diarios), el carbón (166,0 EJ; 27,6%, sostenido en un 55,6% por China) y el gas natural (150,7 EJ; 25,1%, liderado por EE. UU. con 913 bcm). La energía nuclear e hidroeléctrica aportan 7,8% (47,0 EJ) y las renovables modernas 5,9% (35,45 EJ). Aunque estas últimas crecen al +8,0% interanual, operan sobre una demanda global en alza, produciendo <strong>adición energética en lugar de sustitución inmediata</strong>.
+        </p>
+        <p>
+          En el <strong>sector eléctrico</strong>, sin embargo, el cambio estructural ya es visible. En 2025 la demanda eléctrica mundial marcó un récord de <strong>32.202 TWh</strong> (+3,0% interanual), impulsada por la climatización, la electromovilidad (que en América Latina y el Caribe saltó de 17.541 vehículos en 2020 a más de 674.915 en 2025) y la irrupción de la <strong>Inteligencia Artificial y los centros de datos</strong>, que ya consumen <strong>788 TWh</strong> (40% en EE. UU.) con exigencia de carga base 24/7. Pese a ese empuje, la energía limpia cubrió el <strong>100% del incremento neto de la demanda eléctrica</strong> en 2025, logrando frenar la generación fósil (-0,2%): las renovables alcanzaron el <strong>33,8%</strong> y superaron al carbón por primera vez. Al mismo tiempo, la caída del 45% en el costo de baterías (tras -20% en 2024) permitió desplegar ~250 GWh (+46%) y desplazar el 14% de la nueva generación solar fuera del mediodía.
+        </p>
+      </div>
+
+      <!-- Explorador Visual Interactivo de Oferta y Demanda -->
+      <div class="figure-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title" id="sd-chart-title">Matriz de energía primaria mundial por fuente</h3>
+            <p class="chart-subtitle" id="sd-chart-subtitle">Participación porcentual y volumen energético en Exajulios (EJ)</p>
+          </div>
+          <div class="control-row" role="group" aria-label="Selector de vista de oferta y demanda">
+            <button type="button" class="btn" id="btn-sd-primary" aria-pressed="true" onclick="setSupplyDemandView('primary')">Energía Primaria (%)</button>
+            <button type="button" class="btn" id="btn-sd-regions" aria-pressed="false" onclick="setSupplyDemandView('regions')">Capacidad Renovable Regional</button>
+            <button type="button" class="btn" id="btn-sd-2025" aria-pressed="false" onclick="setSupplyDemandView('milestones')">Hitos Eléctricos 2025</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="chart-supply-demand" aria-label="Gráfico interactivo de oferta y demanda mundial de energía"></canvas>
+        </div>
+
+        <div id="sd-takeaway" class="aside-box" style="margin-top: var(--space-md);">
+          <!-- Populated dynamically -->
+        </div>
+
+        <p class="chart-source" id="sd-source">
+          Fuentes: Global Energy Blueprint (Unidad I), Ember Global Electricity Review 2026 (datos 2025 de 215 países) e IRENA (capacidad regional 2023).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: PROSPECTIVA ENERGÉTICA -->
+    <section id="sec-04" class="chapter reveal">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">04 · Prospectiva Energética</span>
+          <span class="dossier-meta">Escenarios AIE (STEPS y NZE), visión IRENA 2050 y metas de almacenamiento</span>
+        </div>
+        <h2 class="section-heading">Hacia 2050: triplicar la capacidad renovable exige sextuplicar el almacenamiento</h2>
+        <p class="section-deck">
+          La prospectiva energética proyecta trayectorias posibles según las políticas climáticas, el crecimiento poblacional hacia 10.500 millones de habitantes y la velocidad de electrificación.
+        </p>
+      </div>
+
+      <div class="prose">
+        <p>
+          La prospectiva energética modela cómo evolucionarán oferta, demanda y precios bajo distintos supuestos regulatorios y tecnológicos. Con una población proyectada hacia los <strong>10.500 millones de habitantes en 2050</strong> y un consumo medio estimado de 5,3 kW/hab (~56 TW globales, frente a los 12–24 TW previos), la eficiencia energética y la electrificación del transporte y la edificación resultan indispensables para estabilizar la demanda primaria total.
+        </p>
+        <p>
+          La Agencia Internacional de Energía (AIE / IEA) contrasta dos trayectorias clave: en el escenario de políticas establecidas (<strong>STEPS</strong>), la participación conjunta de la energía solar y eólica en la generación eléctrica mundial pasa del 12% base al 30% en 2030 y al 54% en 2050. En el escenario de carbono neutralidad (<strong>NZE</strong>), la capacidad renovable se <strong>triplica a 2030</strong> (alcanzando 40% eólica+solar en 2030 y 71% en 2050), mientras que la capacidad global de almacenamiento debe crecer <strong>6 veces</strong> para aportar flexibilidad. En paralelo, IRENA proyecta que en la matriz energética total mundial las renovables podrían escalar del 16% (2020) al 77% en 2050.
+        </p>
+      </div>
+
+      <!-- Comparador Interactivo de Escenarios -->
+      <div class="figure-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Comparador de escenarios de prospectiva eléctrica (AIE: STEPS vs. NZE)</h3>
+            <p class="chart-subtitle">Participación combinada de eólica y solar en la matriz eléctrica mundial (%)</p>
+          </div>
+          <div class="control-row" role="group" aria-label="Selector de horizonte temporal">
+            <button type="button" class="btn" id="btn-hor-all" aria-pressed="true" onclick="setProspectivaFocus('all')">Trayectoria completa</button>
+            <button type="button" class="btn" id="btn-hor-2030" aria-pressed="false" onclick="setProspectivaFocus('2030')">Meta 2030</button>
+            <button type="button" class="btn" id="btn-hor-2050" aria-pressed="false" onclick="setProspectivaFocus('2050')">Horizonte 2050</button>
+          </div>
+        </div>
+
+        <div class="split-layout--balanced" style="display: grid; gap: var(--space-lg); align-items: center;">
+          <div class="chart-wrap">
+            <canvas id="chart-prospectiva" aria-label="Comparación de escenarios STEPS y NZE a 2030 y 2050"></canvas>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="figure-card figure-card--compact" style="background: var(--surface-container);">
+              <span class="kpi-label" id="prosp-kpi-1-label">Escenario NZE · Multiplicador 2030</span>
+              <div class="kpi-value kpi-value--accent" id="prosp-kpi-1-val">3× Renovables · 6× BESS</div>
+              <p class="kpi-note" id="prosp-kpi-1-note">Triplicar la capacidad renovable al 2030 exige multiplicar por seis el almacenamiento para absorber rampas y evitar vertimientos.</p>
+            </div>
+            <div class="figure-card figure-card--compact" style="background: var(--surface-container);">
+              <span class="kpi-label" id="prosp-kpi-2-label">Transición Integral IRENA (2020 → 2050)</span>
+              <div class="kpi-value" id="prosp-kpi-2-val">16% → 77%</div>
+              <p class="kpi-note" id="prosp-kpi-2-note">Cuota renovable en el suministro energético total si la capacidad eléctrica limpia se multiplica por 12 y mejora la eficiencia energética.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-lg);">
+          <h4 class="sub-heading" style="font-size: 1.05rem;">Planificación estratégica de almacenamiento (BESS) en América Latina</h4>
+          <div class="table-scroll" style="margin-top: var(--space-sm);">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>País</th>
+                  <th>Marco / Planificación</th>
+                  <th>Meta o Proyecto Clave</th>
+                  <th>Rol en la Red</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Chile</strong></td>
+                  <td>Estrategia sectorial y transmisión</td>
+                  <td class="num">2 GW a 2030 · Oasis Atacama (~11 GWh)</td>
+                  <td>Reducir vertimientos solares en Norte Grande y respaldo de capacidad</td>
+                </tr>
+                <tr>
+                  <td><strong>Brasil</strong></td>
+                  <td>Plano Decenal (PDE) / ANEEL</td>
+                  <td class="num">Productos de capacidad (en diseño)</td>
+                  <td>Diferimiento de inversiones en redes y servicios sistémicos</td>
+                </tr>
+                <tr>
+                  <td><strong>México</strong></td>
+                  <td>PRODESEN 2025–2039 / CENACE</td>
+                  <td class="num">Nodos con rampas pronunciadas</td>
+                  <td>Arbitraje energético, control de congestión y confiabilidad</td>
+                </tr>
+                <tr>
+                  <td><strong>Argentina</strong></td>
+                  <td>Licitaciones híbridas (SE)</td>
+                  <td class="num">Requisitos de firmeza horaria</td>
+                  <td>Perfilamiento de entrega y alivio de restricciones de red</td>
+                </tr>
+                <tr>
+                  <td><strong>Honduras</strong></td>
+                  <td>Plan de expansión del SIN</td>
+                  <td class="num">75 MW / 300 MWh adjudicado</td>
+                  <td>Cobertura de picos nocturnos y reducción de costos marginales</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="chart-source">Fuentes: IEA World Energy Outlook (STEPS / NZE), IRENA Geopolítica de la transición energética y OLACDE / Estudio BESS en ALC.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: IMPACTOS AMBIENTALES Y ANÁLISIS DE CICLO DE VIDA -->
+    <section id="sec-05" class="chapter reveal">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">05 · Impactos Ambientales</span>
+          <span class="dossier-meta">Externalidades, Análisis de Ciclo de Vida (ACV) y salud pública</span>
+        </div>
+        <h2 class="section-heading">De la cuna a la tumba: las energías limpias reducen en órdenes de magnitud las emisiones y la mortalidad</h2>
+        <p class="section-deck">
+          Toda tecnología energética genera huella ambiental; el Análisis de Ciclo de Vida permite comparar objetivamente desde la minería de materiales hasta el desmantelamiento.
+        </p>
+      </div>
+
+      <div class="prose">
+        <p>
+          Durante décadas, los costos ambientales de la quema de carbón, petróleo y gas —emisiones de CO<sub>2</sub>, óxidos de nitrógeno (NO<sub>x</sub>), óxidos de azufre (SO<sub>x</sub>), partículas y lluvia ácida— permanecieron fuera del precio de la electricidad, constituyendo <strong>externalidades negativas</strong>. A ello se suma el impacto térmico y acuático: las plantas termoeléctricas descargan entre 1,5 y 2,0 MW de calor residual por cada MW eléctrico producido, calentando ríos o lagos usados para refrigeración abierta (en centrales nucleares, prácticamente todo el calor residual pasa al agua de enfriamiento).
+        </p>
+        <p>
+          Para evitar sesgos, la ingeniería evalúa las tecnologías mediante el <strong>Análisis de Ciclo de Vida (ACV / LCA)</strong> en cuatro fases: (1) <em>Extracción y manufactura</em> (minería de metales, fabricación de paneles y turbinas), (2) <em>Construcción</em> (movimiento de suelos, represas, líneas de transmisión), (3) <em>Operación</em> (emisiones operativas, uso de agua, impacto sonoro y paisajístico) y (4) <em>Fin de vida y residuos</em> (cenizas, residuos radiactivos milenarios, reciclaje de baterías y módulos fotovoltaicos). Incluso en movilidad, estudios comparativos (España, 15.000 km/año) muestran que un vehículo eléctrico de batería emite indirectamente <strong>0,111 kg CO<sub>2</sub> eq./km</strong>, menos de la mitad que un diésel (<strong>0,240</strong>) o un gasolina (<strong>0,274</strong>).
+        </p>
+      </div>
+
+      <!-- Explorador de Matriz ACV -->
+      <div class="figure-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title" id="lca-chart-title">Matriz de Análisis de Ciclo de Vida (ACV) por tecnología</h3>
+            <p class="chart-subtitle" id="lca-chart-subtitle">Emisiones equivalentes promedio del ciclo completo (g CO₂ eq./kWh)</p>
+          </div>
+          <div class="control-row" role="group" aria-label="Métrica del Análisis de Ciclo de Vida">
+            <button type="button" class="btn" id="btn-lca-emissions" aria-pressed="true" onclick="setLcaMetric('emissions')">Emisiones (g CO₂/kWh)</button>
+            <button type="button" class="btn" id="btn-lca-mortality" aria-pressed="false" onclick="setLcaMetric('mortality')">Mortalidad (Muertes/TWh)</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="chart-wrap">
+            <canvas id="chart-lca" aria-label="Comparación de emisiones y mortalidad en ciclo de vida por fuente energética"></canvas>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Fuente</th>
+                  <th class="num">Emisiones ACV (g CO₂ eq./kWh)</th>
+                  <th class="num">Mortalidad (Muertes/TWh)</th>
+                  <th>Uso de suelo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Carbón (sin captura)</strong></td>
+                  <td class="num">751 – 1.095</td>
+                  <td class="num">24,62</td>
+                  <td><span class="tag tag--pine">Bajo</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Petróleo</strong></td>
+                  <td class="num">~700</td>
+                  <td class="num">18,43</td>
+                  <td><span class="tag tag--pine">Bajo</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Gas (Ciclo Combinado)</strong></td>
+                  <td class="num">403 – 513</td>
+                  <td class="num">2,82</td>
+                  <td><span class="tag tag--pine">Bajo*</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Solar (PV)</strong></td>
+                  <td class="num">8 – 83</td>
+                  <td class="num">0,02</td>
+                  <td><span class="tag">Alto</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Eólica (Onshore)</strong></td>
+                  <td class="num">7,8 – 16</td>
+                  <td class="num">0,04</td>
+                  <td><span class="tag">Alto</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Nuclear</strong></td>
+                  <td class="num">5,1 – 6,4</td>
+                  <td class="num">0,03</td>
+                  <td><span class="tag tag--pine">Bajo</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="chart-source" style="border-top: none; margin-top: var(--space-xs);">
+              *El gas natural arrastra además emisiones fugitivas severas de metano en extracción y transporte. Las tecnologías renovables y nucleares son órdenes de magnitud más seguras para el clima y la salud pública.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comprobación de Capacidad (Autoevaluación de la Unidad I) -->
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Verificación de Capacidad</span>
+          <span class="dossier-meta">Comprueba tu comprensión de los conceptos clave de la Unidad I</span>
+        </div>
+        <div class="quiz-grid">
+          <div class="quiz-card" id="quiz-1">
+            <span class="index-num">Pregunta 01 · Termodinámica</span>
+            <p class="quiz-q">¿Por qué una central de ciclo combinado (CCGT) alcanza ~58% de eficiencia frente al ~40% de una térmica convencional?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 0, false)">Porque elimina por completo las pérdidas de calor al ambiente</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 1, true)">Porque aprovecha los gases de escape (~500 °C) en una caldera recuperadora para mover una segunda turbina</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 2, false)">Porque convierte energía química directamente en electrones sin turbina</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-1"></div>
+          </div>
+
+          <div class="quiz-card" id="quiz-2">
+            <span class="index-num">Pregunta 02 · Matriz 2025</span>
+            <p class="quiz-q">¿Qué significa la «Paradoja de la Transición» observada en la matriz energética actual?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 0, false)">Que las renovables crecieron menos que el carbón en 2025</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 1, true)">Que las energías limpias crecen a ritmo récord, pero sobre una demanda agregada creciente (adición más que sustitución)</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 2, false)">Que el petróleo ya perdió su papel dominante en el transporte marítimo</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-2"></div>
+          </div>
+
+          <div class="quiz-card" id="quiz-3">
+            <span class="index-num">Pregunta 03 · Prospectiva y ACV</span>
+            <p class="quiz-q">En el escenario NZE de la AIE a 2030, si la capacidad renovable se triplica (3×), ¿cuánto debe crecer el almacenamiento?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 0, false)">El doble (2×), por la reducción de demanda</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 1, false)">En la misma proporción exacta (3×)</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 2, true)">Seis veces (6×), para compensar variabilidad y evitar vertimientos</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUENTES CONSULTADAS -->
+    <footer class="sources-footer">
+      <h3>Fuentes y referencias documentales</h3>
+      <ul class="sources-list">
+        <li>Jarabo, F. (1987). <em>El libro de las energías renovables</em>. Capítulo I: Fuentes de energía y conceptos fundamentales.</li>
+        <li>Enríquez Harper, G. (2015). <em>Tecnologías de generación de energía eléctrica</em>. México: Limusa.</li>
+        <li>IRENA (2024). <em>Geopolítica de la transición energética: Seguridad energética</em>.</li>
+        <li>Ember (2026). <em>Global Electricity Review 2026</em> (datos globales de generación 2025).</li>
+        <li>OLACDE (2026). <em>Boletín Marzo 2026</em> e informe regional de almacenamiento BESS en América Latina y el Caribe.</li>
+        <li>Altamirano-Romero, J. C. (2023). <em>Vehículos con batería ion-litio y desarrollo sostenible en Sudamérica</em>. Revista Kawsaypacha, PUCP.</li>
+        <li>Síntesis académica Unidad I: <em>Global Energy Blueprint</em>, <em>The Energy Blueprint</em>, <em>Ingeniería de la Transición Energética</em> y <em>Manual de Educación Energética</em>.</li>
+      </ul>
+    </footer>
+
+  </main>
+
+  <script>
+    // Read design tokens safely for Chart.js
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    var COLORS = {
+      data1: getToken('--data-1') || '#1f4e5f',
+      data2: getToken('--data-2') || '#d99000',
+      data3: getToken('--data-3') || '#2b6e52',
+      data4: getToken('--data-4') || '#b84a39',
+      context: getToken('--data-context') || '#c4bfb2',
+      ink: getToken('--on-surface') || '#17181a',
+      muted: getToken('--on-surface-variant') || '#56585c',
+      grid: getToken('--outline-variant') || '#dedad0',
+      surface: getToken('--surface-container-low') || '#ffffff'
+    };
+
+    if (typeof Chart !== 'undefined') {
+      Chart.defaults.font.family = `'Plus Jakarta Sans', sans-serif`;
+      Chart.defaults.color = COLORS.muted;
+    }
+
+    // ---------------------------------------------------------
+    // 1. SIMULADOR DEL EMBUDO TERMODINÁMICO (Sección 01)
+    // ---------------------------------------------------------
+    var CONVERSION_DATA = {
+      thermal: {
+        badge: `Ciclo Rankine`,
+        supportsChp: true,
+        steps: [
+          { name: `Energía Química`, sub: `Carbón / Combustóleo`, val: 100 },
+          { name: `Energía Térmica`, sub: `Horno y caldera`, val: 88 },
+          { name: `Energía Mecánica`, sub: `Turbina de vapor`, val: 44 },
+          { name: `Energía Eléctrica`, sub: `Generador síncrono`, val: 40 }
+        ],
+        chpBonus: 38,
+        note: `El mayor cuello de botella ocurre al transformar calor en trabajo mecánico (techo del 35–47%). Gran parte se disipa en el condensador y torres de enfriamiento.`
+      },
+      ccgt: {
+        badge: `Ciclo Combinado (CCGT)`,
+        supportsChp: true,
+        steps: [
+          { name: `Energía Química`, sub: `Gas natural`, val: 100 },
+          { name: `Turbina de Gas`, sub: `Expansión primaria`, val: 38 },
+          { name: `Recuperación HRSG`, sub: `Gases a ~500 °C + Vapor`, val: 62 },
+          { name: `Electricidad Neta`, sub: `Generación combinada`, val: 58 }
+        ],
+        chpBonus: 24,
+        note: `Reutiliza los gases de escape (~500 °C) sin quemar combustible extra para hervir agua en una segunda turbina, rompiendo la barrera térmica hasta 57–59%.`
+      },
+      pv: {
+        badge: `Conversión directa`,
+        supportsChp: false,
+        steps: [
+          { name: `Energía Radiante`, sub: `Fotones incidentes`, val: 100 },
+          { name: `Efecto Fotovoltaico`, sub: `Obleas de silicio`, val: 21 },
+          { name: `Adecuación CD/CA`, sub: `Inversor de red`, val: 20 },
+          { name: `Electricidad Útil`, sub: `Sin partes móviles`, val: 20 }
+        ],
+        chpBonus: 0,
+        note: `Omite la etapa térmica y mecánica por completo. Aunque el aprovechamiento por m² ronda ~20%, el recurso solar incidente es gratuito e inagotable (~4.000× demanda global).`
+      },
+      hydro: {
+        badge: `Cinética / Potencial`,
+        supportsChp: false,
+        steps: [
+          { name: `Potencial / Cinética`, sub: `Salto de agua o viento`, val: 100 },
+          { name: `Captación Mecánica`, sub: `Turbina Francis / Kaplan`, val: 88 },
+          { name: `Generador Eléctrico`, sub: `Conversión electromecánica`, val: 82 },
+          { name: `Electricidad Útil`, sub: `Inyección a red`, val: 82 }
+        ],
+        chpBonus: 0,
+        note: `Al no atravesar combustión ni ciclos térmicos, evita las pérdidas del Segundo Principio. En hidroeléctricas, la eficiencia (~80–85%) no se degrada con los años.`
+      }
+    };
+
+    var currentConvKey = 'thermal';
+    var chpActive = false;
+
+    function selectConversion(key) {
+      currentConvKey = key;
+      var keys = ['thermal', 'ccgt', 'pv', 'hydro'];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById('btn-conv-' + keys[i]);
+        if (btn) {
+          btn.setAttribute('aria-pressed', keys[i] === key ? 'true' : 'false');
+        }
+      }
+      renderFunnel();
+    }
+
+    function toggleChp(checked) {
+      chpActive = Boolean(checked);
+      renderFunnel();
+    }
+
+    function renderFunnel() {
+      var data = CONVERSION_DATA[currentConvKey];
+      if (!data) return;
+
+      var badgeEl = document.getElementById('conv-badge');
+      if (badgeEl) badgeEl.textContent = data.badge;
+
+      var chk = document.getElementById('chk-chp');
+      var chkLabel = document.getElementById('chp-toggle-label');
+      if (chk && chkLabel) {
+        chk.disabled = !data.supportsChp;
+        chkLabel.style.opacity = data.supportsChp ? '1' : '0.5';
+        if (!data.supportsChp && chk.checked) {
+          chk.checked = false;
+          chpActive = false;
+        }
+      }
+
+      var container = document.getElementById('funnel-diagram');
+      if (!container) return;
+
+      var finalElectric = data.steps[data.steps.length - 1].val;
+      var heatRecovered = (data.supportsChp && chpActive) ? data.chpBonus : 0;
+      var totalUseful = Math.min(100, finalElectric + heatRecovered);
+      var totalLoss = 100 - totalUseful;
+
+      var html = `<div class="funnel-stages">`;
+      for (var i = 0; i < data.steps.length; i++) {
+        var s = data.steps[i];
+        var isLast = (i === data.steps.length - 1);
+        html += `
+          <div class="funnel-step">
+            <div class="funnel-step-name">
+              ${s.name}
+              <span class="funnel-step-sub">${s.sub}</span>
+            </div>
+            <div class="funnel-track">
+              <div class="funnel-fill ${isLast ? 'funnel-fill--useful' : ''}" style="width: ${s.val}%;"></div>
+              ${isLast && heatRecovered > 0 ? `<div class="funnel-fill" style="width: ${heatRecovered}%; background: var(--data-2);" title="Calor útil recuperado"></div>` : ``}
+            </div>
+            <div class="funnel-pct">${isLast ? totalUseful : s.val}%</div>
+          </div>
+        `;
+      }
+      html += `</div>`;
+
+      html += `
+        <div class="funnel-summary">
+          <div>
+            <span class="kpi-label">Energía útil total</span>
+            <strong style="font-family: var(--font-label); font-size: 1.25rem; color: var(--positive);">${totalUseful}%</strong>
+            ${heatRecovered > 0 ? `<span style="display:block; font-size:0.78rem; color: var(--tertiary);">(${finalElectric}% eléctrica + ${heatRecovered}% calor CHP)</span>` : ``}
+          </div>
+          <div>
+            <span class="kpi-label">Pérdidas / No captado</span>
+            <strong style="font-family: var(--font-label); font-size: 1.25rem; color: var(--data-4);">${totalLoss}%</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">${data.note}</p>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    // ---------------------------------------------------------
+    // 2. GRÁFICO OFERTA Y DEMANDA MUNDIAL (Sección 03)
+    // ---------------------------------------------------------
+    var sdChart = null;
+
+    var SD_VIEWS = {
+      primary: {
+        title: `Matriz de energía primaria mundial por fuente`,
+        subtitle: `Participación porcentual en el suministro global (86,2% fósil vs. 13,7% no fósil)`,
+        takeawayTitle: `Lectura de la paradoja energética`,
+        takeawayText: `Las energías renovables modernas son las de mayor crecimiento (+8,0% interanual, 35,45 EJ), pero aún representan 5,9% del total primario porque la demanda agregada sigue creciendo y exige más petróleo (201 EJ), carbón (166 EJ) y gas (150,7 EJ).`,
+        type: 'bar',
+        labels: [
+          `Petróleo (201,0 EJ)`,
+          `Carbón (166,0 EJ)`,
+          `Gas Natural (150,7 EJ)`,
+          `Nuclear e Hidro (47,0 EJ)`,
+          `Otras Renovables (35,45 EJ)`
+        ],
+        values: [33.5, 27.6, 25.1, 7.8, 5.9],
+        colors: [COLORS.data4, COLORS.ink, COLORS.data2, COLORS.data1, COLORS.data3],
+        unit: '%'
+      },
+      regions: {
+        title: `Desigualdad regional en capacidad renovable instalada (IRENA, 2023)`,
+        subtitle: `Gigavatios (GW) instalados y participación en el total mundial`,
+        takeawayTitle: `Concentración geográfica del despliegue limpio`,
+        takeawayText: `Asia concentra más de la mitad de la capacidad renovable del planeta (50,7%, 1.961 GW) seguida de Europa (20,3%) y Norteamérica (13,7%), mientras que todo el continente africano apenas reúne el 1,6% (62 GW).`,
+        type: 'bar',
+        labels: [
+          `Asia (50,7%)`,
+          `Europa (20,3%)`,
+          `Norteamérica (13,7%)`,
+          `América del Sur (7,5%)`,
+          `Eurasia (3,2%)`,
+          `Oceanía (1,7%)`,
+          `África (1,6%)`,
+          `Centroamérica y Caribe (0,9%)`,
+          `Oriente Próximo (0,5%)`
+        ],
+        values: [1961, 787, 530, 289, 122, 64, 62, 36, 19],
+        colors: [
+          COLORS.data1,
+          COLORS.data1,
+          COLORS.data1,
+          COLORS.data3,
+          COLORS.context,
+          COLORS.context,
+          COLORS.data4,
+          COLORS.context,
+          COLORS.context
+        ],
+        unit: ' GW'
+      },
+      milestones: {
+        title: `Indicadores de quiebre en el sector eléctrico mundial (2025)`,
+        subtitle: `Porcentajes clave del informe Ember Global Electricity Review 2026`,
+        takeawayTitle: `Un punto de inflexión en la electricidad`,
+        takeawayText: `En 2025, las fuentes limpias cubrieron el 100% del aumento neto de la demanda eléctrica (que alcanzó 32.202 TWh). La solar cubrió el 75% de esa nueva demanda (+30% interanual) y los costos de baterías cayeron un 45% adicional.`,
+        type: 'bar',
+        labels: [
+          `Aumento de demanda cubierto por limpias`,
+          `Aumento de demanda cubierto por solar`,
+          `Crecimiento instalaciones baterías (GWh)`,
+          `Cuota renovable eléctrica (supera carbón)`,
+          `Caída en costos de baterías (2025)`,
+          `Nueva solar desplazada fuera de mediodía`
+        ],
+        values: [100, 75, 46, 33.8, 45, 14],
+        colors: [COLORS.data3, COLORS.data2, COLORS.data1, COLORS.data3, COLORS.data1, COLORS.data2],
+        unit: '%'
+      }
+    };
+
+    function setSupplyDemandView(viewKey) {
+      var keys = ['primary', 'regions', 'milestones'];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById('btn-sd-' + (keys[i] === 'milestones' ? '2025' : keys[i]));
+        if (btn) btn.setAttribute('aria-pressed', keys[i] === viewKey ? 'true' : 'false');
+      }
+
+      var cfg = SD_VIEWS[viewKey];
+      if (!cfg) return;
+
+      var titleEl = document.getElementById('sd-chart-title');
+      var subEl = document.getElementById('sd-chart-subtitle');
+      var takeEl = document.getElementById('sd-takeaway');
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (subEl) subEl.textContent = cfg.subtitle;
+      if (takeEl) {
+        takeEl.innerHTML = `<p class="aside-box-title">${cfg.takeawayTitle}</p><p>${cfg.takeawayText}</p>`;
+      }
+
+      var canvas = document.getElementById('chart-supply-demand');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      if (sdChart) {
+        sdChart.destroy();
+      }
+
+      sdChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: cfg.labels,
+          datasets: [{
+            label: cfg.title,
+            data: cfg.values,
+            backgroundColor: cfg.colors,
+            borderRadius: 3,
+            barThickness: viewKey === 'regions' ? 20 : 28
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.parsed.x + cfg.unit;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: COLORS.grid },
+              ticks: {
+                font: { family: `'Geist Mono', monospace`, size: 12 },
+                callback: function(val) { return val + cfg.unit; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: `'Plus Jakarta Sans', sans-serif`, size: 12, weight: '600' },
+                color: COLORS.ink
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 3. GRÁFICO PROSPECTIVA ENERGÉTICA (Sección 04)
+    // ---------------------------------------------------------
+    var prospChart = null;
+
+    function setProspectivaFocus(mode) {
+      var modes = ['all', '2030', '2050'];
+      for (var i = 0; i < modes.length; i++) {
+        var btn = document.getElementById('btn-hor-' + modes[i]);
+        if (btn) btn.setAttribute('aria-pressed', modes[i] === mode ? 'true' : 'false');
+      }
+
+      var k1Label = document.getElementById('prosp-kpi-1-label');
+      var k1Val = document.getElementById('prosp-kpi-1-val');
+      var k1Note = document.getElementById('prosp-kpi-1-note');
+      var k2Label = document.getElementById('prosp-kpi-2-label');
+      var k2Val = document.getElementById('prosp-kpi-2-val');
+      var k2Note = document.getElementById('prosp-kpi-2-note');
+
+      if (mode === '2030') {
+        if (k1Label) k1Label.textContent = `Brecha 2030: STEPS vs. NZE`;
+        if (k1Val) k1Val.textContent = `30% vs. 40%`;
+        if (k1Note) k1Note.textContent = `Participación eléctrica conjunta de eólica y solar en 2030. El escenario NZE exige triplicar renovables y sextuplicar almacenamiento.`;
+        if (k2Label) k2Label.textContent = `Inversión en Flexibilidad`;
+        if (k2Val) k2Val.textContent = `6× Almacenamiento`;
+        if (k2Note) k2Note.textContent = `La estabilidad de redes con 40% de renovables variables requiere interconexiones transfronterizas, BESS y gestión activa de la demanda.`;
+      } else if (mode === '2050') {
+        if (k1Label) k1Label.textContent = `Demanda Potencial Proyectada 2050`;
+        if (k1Val) k1Val.textContent = `56 TW (10.500 M hab.)`;
+        if (k1Note) k1Note.textContent = `Estimación con un consumo medio de 5,3 kW/hab: equivale a unas 4,5 veces el consumo histórico de 12 TW si no se frena con eficiencia.`;
+        if (k2Label) k2Label.textContent = `Eólica + Solar en Electricidad 2050`;
+        if (k2Val) k2Val.textContent = `54% (STEPS) → 71% (NZE)`;
+        if (k2Note) k2Note.textContent = `Según IRENA, el total de renovables en la matriz energética global puede escalar al 77% multiplicando ×12 la capacidad limpia de 2020.`;
+      } else {
+        if (k1Label) k1Label.textContent = `Escenario NZE · Multiplicador 2030`;
+        if (k1Val) k1Val.textContent = `3× Renovables · 6× BESS`;
+        if (k1Note) k1Note.textContent = `Triplicar la capacidad renovable al 2030 exige multiplicar por seis el almacenamiento para absorber rampas y evitar vertimientos.`;
+        if (k2Label) k2Label.textContent = `Transición Integral IRENA (2020 → 2050)`;
+        if (k2Val) k2Val.textContent = `16% → 77%`;
+        if (k2Note) k2Note.textContent = `Cuota renovable en el suministro energético total si la capacidad eléctrica limpia se multiplica por 12 y mejora la eficiencia energética.`;
+      }
+
+      var canvas = document.getElementById('chart-prospectiva');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (prospChart) prospChart.destroy();
+
+      var labels = [`Base de referencia`, `2030`, `2050`];
+      var stepsData = [12, 30, 54];
+      var nzeData = [12, 40, 71];
+
+      if (mode === '2030') {
+        labels = [`Base de referencia`, `Meta 2030`];
+        stepsData = [12, 30];
+        nzeData = [12, 40];
+      } else if (mode === '2050') {
+        labels = [`Base de referencia`, `Horizonte 2050`];
+        stepsData = [12, 54];
+        nzeData = [12, 71];
+      }
+
+      prospChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Escenario STEPS (Políticas actuales)`,
+              data: stepsData,
+              backgroundColor: COLORS.data1,
+              borderRadius: 3
+            },
+            {
+              label: `Escenario NZE (Carbono neutralidad)`,
+              data: nzeData,
+              backgroundColor: COLORS.data3,
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { font: { family: `'Plus Jakarta Sans', sans-serif`, size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.dataset.label + `: ` + ctx.parsed.y + `%`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 80,
+              grid: { color: COLORS.grid },
+              ticks: {
+                font: { family: `'Geist Mono', monospace`, size: 12 },
+                callback: function(v) { return v + '%'; }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: `'Plus Jakarta Sans', sans-serif`, size: 12, weight: '600' }, color: COLORS.ink }
+            }
+          }
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. GRÁFICO ACV (Sección 05)
+    // ---------------------------------------------------------
+    var lcaChart = null;
+
+    function setLcaMetric(metric) {
+      var btnEm = document.getElementById('btn-lca-emissions');
+      var btnMo = document.getElementById('btn-lca-mortality');
+      if (btnEm) btnEm.setAttribute('aria-pressed', metric === 'emissions' ? 'true' : 'false');
+      if (btnMo) btnMo.setAttribute('aria-pressed', metric === 'mortality' ? 'true' : 'false');
+
+      var titleEl = document.getElementById('lca-chart-title');
+      var subEl = document.getElementById('lca-chart-subtitle');
+      var isEm = metric === 'emissions';
+
+      if (titleEl) {
+        titleEl.textContent = isEm
+          ? `Emisiones en Ciclo de Vida (ACV) por tecnología`
+          : `Tasa de mortalidad atribuible por teravatio-hora generado`;
+      }
+      if (subEl) {
+        subEl.textContent = isEm
+          ? `Punto medio de rango ACV en gramos de CO₂ eq. por kWh (g CO₂ eq./kWh)`
+          : `Muertes por cada TWh generado (incluye contaminación atmosférica y accidentes)`;
+      }
+
+      var canvas = document.getElementById('chart-lca');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (lcaChart) lcaChart.destroy();
+
+      var labels = [`Carbón`, `Petróleo`, `Gas (CCGT)`, `Solar (PV)`, `Eólica`, `Nuclear`];
+      var dataVals = isEm ? [923, 700, 458, 45.5, 11.9, 5.75] : [24.62, 18.43, 2.82, 0.02, 0.04, 0.03];
+      var colors = [COLORS.data4, COLORS.data4, COLORS.data2, COLORS.data3, COLORS.data3, COLORS.data1];
+      var unit = isEm ? ` g CO₂ eq./kWh` : ` muertes/TWh`;
+
+      lcaChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: isEm ? `Emisiones ACV` : `Mortalidad`,
+            data: dataVals,
+            backgroundColor: colors,
+            borderRadius: 3,
+            barThickness: 24
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.parsed.x + unit;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: COLORS.grid },
+              ticks: {
+                font: { family: `'Geist Mono', monospace`, size: 12 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: `'Plus Jakarta Sans', sans-serif`, size: 12, weight: '600' },
+                color: COLORS.ink
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 5. VERIFICACIÓN DE CAPACIDAD (Quiz conceptual)
+    // ---------------------------------------------------------
+    var QUIZ_EXPLANATIONS = {
+      1: `Correcto: el ciclo combinado recupera el calor de escape (~500 °C) de la turbina de gas en una caldera (HRSG) para impulsar una turbina de vapor adicional, superando el techo del 40%.`,
+      2: `Correcto: la demanda global total sigue creciendo; por eso, aunque las renovables crecen rápido, hasta ahora se han sumado al sistema más que desplazar por completo a los fósiles.`,
+      3: `Correcto: la AIE proyecta que triplicar la potencia renovable a 2030 requiere sextuplicar la capacidad de almacenamiento para gestionar la intermitencia y evitar vertimientos.`
+    };
+
+    function answerQuiz(qNum, optIndex, isCorrect) {
+      var card = document.getElementById('quiz-' + qNum);
+      var fb = document.getElementById('quiz-fb-' + qNum);
+      if (!card || !fb) return;
+
+      var buttons = card.querySelectorAll('.quiz-opt');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('quiz-opt--correct', 'quiz-opt--wrong');
+        if (i === optIndex) {
+          buttons[i].classList.add(isCorrect ? 'quiz-opt--correct' : 'quiz-opt--wrong');
+        }
+      }
+
+      fb.textContent = isCorrect
+        ? QUIZ_EXPLANATIONS[qNum]
+        : `Revisa ese punto: vuelve al simulador o gráfico correspondiente arriba. Pista — ` + QUIZ_EXPLANATIONS[qNum];
+      fb.classList.add('is-visible');
+    }
+
+    // ---------------------------------------------------------
+    // INIT & SCROLL REVEAL
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', function() {
+      renderFunnel();
+      setSupplyDemandView('primary');
+      setProspectivaFocus('all');
+      setLcaMetric('emissions');
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries, observer) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              observer.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+        for (var j = 0; j < reveals.length; j++) {
+          obs.observe(reveals[j]);
+        }
+      } else {
+        for (var k = 0; k < reveals.length; k++) {
+          reveals[k].classList.add('is-visible');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Unidad V: Políticas sobre energías renovables</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Supplemental surface & border tokens */
+      --tag-warm-bg: #f5e6c4;
+      --btn-secondary-border: #c8c4b8;
+      --surface-petrol-soft: #eef4f6;
+      --surface-petrol-mid: #d8e7ec;
+      --surface-pine-soft: #edf5f1;
+      --surface-brick-soft: #fbeeed;
+      --surface-brick-mid: #f3d2ce;
+      --surface-gold-soft: #fdf5da;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus states */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Index navigation strip inside masthead */
+    .toc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-link-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Crisp white bordered figure cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-card .kpi-sub {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Asymmetric 2-column editorial layouts */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-editorial-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Aside / methodology callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Tags and chips */
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-petrol {
+      background: var(--surface-petrol-soft);
+      color: var(--secondary);
+    }
+    .tag-pine {
+      background: var(--surface-pine-soft);
+      color: var(--positive);
+    }
+
+    /* Interactive Buttons & Segmented Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover,
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Regime comparison cards */
+    .regime-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .regime-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .regime-card--highlight {
+      border-top: 3px solid var(--secondary);
+    }
+    .regime-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .regime-list li {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      padding-left: var(--space-md);
+      position: relative;
+    }
+    .regime-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Chart containers */
+    .chart-shell {
+      position: relative;
+      min-height: 330px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .chart-caption {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      line-height: 1.45;
+    }
+
+    /* Interactive Timeline (Section 02) */
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .timeline-btn {
+      text-align: left;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-btn:hover {
+      background: var(--surface-container);
+    }
+    .timeline-btn.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+    .timeline-year {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .timeline-btn-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+    .timeline-btn-sub {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      text-transform: uppercase;
+    }
+    .timeline-detail {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .detail-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .detail-kv-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* SVG Schematics */
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Form Controls & Table (Section 03) */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 240px;
+      flex: 1 1 260px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .text-input {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+    }
+    .text-input:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    .briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.75rem 0.9rem;
+      white-space: nowrap;
+    }
+    .briefing-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .briefing-table tbody tr:hover {
+      background: var(--background);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Simulator (Section 04) */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .slider-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slider-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .slider-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .slider-val {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .sim-outputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .sim-stat {
+      background: var(--surface-container);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .sim-stat--positive {
+      background: var(--surface-pine-soft);
+      border-top-color: var(--positive);
+    }
+    .sim-stat-num {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Collapsible details */
+    details.methodology {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      margin-top: var(--space-md);
+    }
+    details.methodology summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      cursor: pointer;
+      list-style: none;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.methodology summary::-webkit-details-marker { display: none; }
+    details.methodology[open] summary { margin-bottom: var(--space-sm); }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .sources-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      list-style: none;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container & Mobile Responsiveness */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .detail-kv-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .split-editorial,
+      .split-editorial-reverse,
+      .timeline-shell,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD / EXECUTIVE DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unidad V · Dossier</span>
+          <span class="dossier-meta">Políticas energéticas y acuerdos climáticos</span>
+        </div>
+        <span class="dossier-meta">Lectura interactiva · 4 ejes</span>
+      </div>
+
+      <h1 class="title">Políticas sobre energías renovables y mitigación del efecto invernadero</h1>
+      <p class="standfirst">
+        Cómo la transición energética pasó de ser una respuesta de emergencia ante la crisis petrolera de 1973 a una arquitectura regulatoria multinivel que alinea tratados internacionales, leyes nacionales, almacenamiento eléctrico y descarbonización.
+      </p>
+
+      <nav class="toc-strip" aria-label="Navegación de secciones de la Unidad V">
+        <a class="toc-link" href="#sec-01">
+          <span class="index-num">01</span>
+          <span class="toc-link-title">Política mundial sobre energías renovables</span>
+        </a>
+        <a class="toc-link" href="#sec-02">
+          <span class="index-num">02</span>
+          <span class="toc-link-title">Acuerdos internacionales en materia de renovables</span>
+        </a>
+        <a class="toc-link" href="#sec-03">
+          <span class="index-num">03</span>
+          <span class="toc-link-title">Política nacional en materia de energías renovables</span>
+        </a>
+        <a class="toc-link" href="#sec-04">
+          <span class="index-num">04</span>
+          <span class="toc-link-title">Mitigación del efecto invernadero</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- HEADLINE KPI SYNTHESIS -->
+    <section aria-label="Indicadores clave de política y transición energética">
+      <div class="card-grid">
+        <article class="figure-card">
+          <p class="kpi-label">01 · Meta Global COP29 (2030)</p>
+          <p class="value">3× / 6×</p>
+          <p class="kpi-sub">Triplicar la capacidad renovable mundial a 10.500 GW y sextuplicar el almacenamiento hasta 1.500 GW (IEA).</p>
+        </article>
+        <article class="figure-card">
+          <p class="kpi-label">02 · Trayectoria ALC NET-0 (2050)</p>
+          <p class="value">61 %</p>
+          <p class="kpi-sub">Participación conjunta solar (32 %) y eólica (29 %) en una matriz regional de 2.155 GW (OLADE).</p>
+        </article>
+        <article class="figure-card">
+          <p class="kpi-label">03 · Brecha de Emisiones ACV</p>
+          <p class="value">8–83 g</p>
+          <p class="kpi-sub">CO₂ eq/kWh en solar FV frente a 751–1.095 g en carbón sin captura; mortalidad cae más de 600×.</p>
+        </article>
+        <article class="figure-card">
+          <p class="kpi-label">04 · Economía Climática</p>
+          <p class="value">1 % vs. 20 %</p>
+          <p class="kpi-sub">Costo estimado del PIB global para estabilizar el clima frente al impacto de retrasar la acción.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 01: POLÍTICA MUNDIAL -->
+    <section id="sec-01" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 01</span>
+          <span class="dossier-meta">Política mundial · Geopolítica y prospectiva</span>
+        </div>
+        <span class="dossier-meta">1973 — 2050</span>
+      </div>
+
+      <h2 class="section-title">De la crisis petrolera de 1973 al cambio de régimen: la política mundial migra de quemar combustibles a construir infraestructura material</h2>
+
+      <div class="split-editorial">
+        <div>
+          <p class="prose">
+            El impulso moderno de las políticas de energías renovables nació como respuesta geopolítica y económica tras la crisis del petróleo de 1973. En octubre de ese año, la OPEP dispuso un aumento unilateral del 70 % en el crudo y los países productores árabes suspendieron suministros a Estados Unidos en noviembre, disparando el barril de <strong>2,59 USD a 11,65 USD</strong> en diciembre (y hasta 27 USD poco después). El racionamiento evidenció la vulnerabilidad de las economías dependientes de hidrocarburos importados y de reservas finitas.
+          </p>
+          <p class="prose">
+            Sin embargo, el agotamiento de reservas —estimado históricamente en torno a 35 años para petróleo al ritmo de consumo previo y algo más de 60 años para el gas natural— dejó de ser el único motor. La política mundial actual responde a un <strong>cambio de régimen estructural</strong>: la transición energética no consiste solo en reemplazar una máquina térmica por otra, sino en reconfigurar la red material, geopolítica e industrial del planeta.
+          </p>
+
+          <div class="regime-grid">
+            <div class="regime-card">
+              <span class="tag-chip">Siglo XX · Intensivo en combustible</span>
+              <ul class="regime-list">
+                <li><strong>Modelo:</strong> extracción y quema continua de líquidos y gases fósiles.</li>
+                <li><strong>Geopolítica:</strong> control de rutas y cuellos de botella marítimos (como el estrecho de Ormuz).</li>
+                <li><strong>Dinámica de riesgo:</strong> vulnerabilidad a cortes de suministro y volatilidad de precios en tiempo real.</li>
+              </ul>
+            </div>
+            <div class="regime-card regime-card--highlight">
+              <span class="tag-chip tag-petrol">Siglo XXI · Intensivo en materiales</span>
+              <ul class="regime-list">
+                <li><strong>Modelo:</strong> extracción única de metales y minerales para infraestructura estática durable.</li>
+                <li><strong>Geopolítica:</strong> dominio en las cadenas de refinación metalúrgica (litio, cobalto, níquel, silicio).</li>
+                <li><strong>Dinámica de riesgo:</strong> la vulnerabilidad se traslada a la manufactura, el reciclaje y la inversión de capital inicial.</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="aside-box" style="margin-top: var(--space-md);">
+            <p class="aside-title">Eficiencia de la cadena energética</p>
+            <p class="prose-muted">
+              Al transformar energía primaria en secundaria (electricidad o combustibles) y transportarla hasta su uso final, las pérdidas acumuladas alcanzan cerca del <strong>50 % del valor primario</strong>. Por ello, las políticas mundiales combinan expansión renovable con políticas de ahorro, almacenamiento y eficiencia termodinámica.
+            </p>
+          </aside>
+        </div>
+
+        <div class="figure-card card-wrapper">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-meta">Prospectiva comparada de capacidad eléctrica</span>
+            <span class="tag-chip tag-petrol">OLADE &amp; IEA</span>
+          </div>
+          <h3 class="subhead" id="world-chart-title">América Latina y el Caribe: evolución de matriz hacia NET-0 (2022–2050)</h3>
+          <p class="prose-muted" id="world-chart-desc">
+            En el escenario de cero emisiones netas (NET-0) de OLADE, la capacidad regional se cuadruplica de 496 GW (2022) a 2.155 GW (2050), liderada por solar fotovoltaica y eólica.
+          </p>
+
+          <div class="btn-row" style="margin-top: var(--space-md);" role="group" aria-label="Selector de proyección energética">
+            <button type="button" class="btn is-active" id="btn-proj-olade" onclick="setWorldProjection('olade')">ALC Mix NET-0 (OLADE %)</button>
+            <button type="button" class="btn" id="btn-proj-olade-gw" onclick="setWorldProjection('olade_gw')">ALC BAU vs. NET-0 (GW)</button>
+            <button type="button" class="btn" id="btn-proj-iea" onclick="setWorldProjection('iea')">Meta Global 2030 (IEA)</button>
+          </div>
+
+          <div class="chart-shell" style="min-height: 340px;">
+            <canvas id="worldProjectionChart" aria-label="Gráfico de proyecciones de política energética mundial y regional"></canvas>
+          </div>
+          <p class="chart-caption" id="world-chart-note">
+            Fuente: Libro Blanco del Almacenamiento de Energía en ALC (OLADE / IEA, 2024–2025). Regla IEA: 0,18 GW de almacenamiento por cada GW renovable incorporado (18 %).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ACUERDOS INTERNACIONALES -->
+    <section id="sec-02" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 02</span>
+          <span class="dossier-meta">Acuerdos internacionales · Gobernanza multilateral</span>
+        </div>
+        <span class="dossier-meta">1992 — 2024</span>
+      </div>
+
+      <h2 class="section-title">Tres décadas de acuerdos internacionales convirtieron la transición renovable en un compromiso climático, financiero y técnico</h2>
+      <p class="prose">
+        Desde la Cumbre de Río de 1992 hasta el Compromiso de Almacenamiento y Redes de la COP29 en 2024, los tratados multilaterales establecieron la hoja de ruta que orienta los planes nacionales de descarbonización, habilita fondos climáticos concesionales y armoniza normas técnicas internacionales para reducir el riesgo de inversión.
+      </p>
+
+      <div class="timeline-shell">
+        <div class="timeline-steps" role="tablist" aria-label="Hitos de acuerdos internacionales">
+          <button type="button" class="timeline-btn is-active" id="tl-btn-0" onclick="selectTreaty(0)" role="tab" aria-selected="true">
+            <span class="timeline-year">1992</span>
+            <span>
+              <span class="timeline-btn-label">Cumbre de Río · Agenda 21 y CMNUCC</span>
+              <span class="timeline-btn-sub">Base jurídica internacional</span>
+            </span>
+          </button>
+          <button type="button" class="timeline-btn" id="tl-btn-1" onclick="selectTreaty(1)" role="tab" aria-selected="false">
+            <span class="timeline-year">2009</span>
+            <span>
+              <span class="timeline-btn-label">Estatuto de IRENA</span>
+              <span class="timeline-btn-sub">Cooperación técnica global</span>
+            </span>
+          </button>
+          <button type="button" class="timeline-btn" id="tl-btn-2" onclick="selectTreaty(2)" role="tab" aria-selected="false">
+            <span class="timeline-year">2012</span>
+            <span>
+              <span class="timeline-btn-label">Río+20 · El futuro que queremos</span>
+              <span class="timeline-btn-sub">Desarrollo sustentable integral</span>
+            </span>
+          </button>
+          <button type="button" class="timeline-btn" id="tl-btn-3" onclick="selectTreaty(3)" role="tab" aria-selected="false">
+            <span class="timeline-year">2015</span>
+            <span>
+              <span class="timeline-btn-label">Acuerdo de París, ODS 7 e IPCC</span>
+              <span class="timeline-btn-sub">Descarbonización vinculante</span>
+            </span>
+          </button>
+          <button type="button" class="timeline-btn" id="tl-btn-4" onclick="selectTreaty(4)" role="tab" aria-selected="false">
+            <span class="timeline-year">2024</span>
+            <span>
+              <span class="timeline-btn-label">COP29 · Almacenamiento y Redes (6×)</span>
+              <span class="timeline-btn-sub">Meta de 1.500 GW al 2030</span>
+            </span>
+          </button>
+        </div>
+
+        <article class="timeline-detail card-wrapper" id="treaty-detail-panel" aria-live="polite">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-meta" id="treaty-kicker">Hito 01 · Naciones Unidas</span>
+            <span class="tag-chip" id="treaty-badge">Río de Janeiro, 1992</span>
+          </div>
+          <h3 class="subhead" id="treaty-title">Cumbre de la Tierra: Programa Agenda 21 y CMNUCC</h3>
+          <p class="prose" id="treaty-summary" style="margin-bottom: var(--space-sm);">
+            La Conferencia de las Naciones Unidas sobre el Medio Ambiente y el Desarrollo estableció la Convención Marco sobre el Cambio Climático (CMNUCC) y el Programa Agenda 21, comprometiendo a los Estados a mitigar problemas ambientales globales y examinar sus matrices de abastecimiento.
+          </p>
+          <div class="detail-kv-grid">
+            <div>
+              <span class="detail-kv-label">Mandato energético clave</span>
+              <p class="prose-muted" id="treaty-mandate">
+                Aumentar la contribución de sistemas energéticos ecológicamente racionales, nuevos y renovables, de manera económicamente eficiente según las condiciones de cada país.
+              </p>
+            </div>
+            <div>
+              <span class="detail-kv-label">Impacto institucional y financiero</span>
+              <p class="prose-muted" id="treaty-impact">
+                Dio origen a leyes nacionales de ratificación (como la Ley 24.295/93 en Argentina) y sentó la arquitectura de conferencias de las partes (COP) anuales.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <details class="methodology">
+        <summary>
+          <span>Estándares técnicos internacionales y banca multilateral habilitante</span>
+          <span>Desplegar detalle</span>
+        </summary>
+        <div class="card-grid" style="margin-top: var(--space-sm);">
+          <div class="figure-card">
+            <p class="kpi-label">Normalización IEC / UL para BESS</p>
+            <p class="prose-muted">
+              La armonización con estándares como <strong>IEC 62933-5-1</strong> (seguridad general e integración a red), <strong>IEC 62933-5-2</strong> (gestión térmica, incendios y riesgos electroquímicos), <strong>IEC 62619</strong> y <strong>UL 1973</strong> elimina barreras técnicas y habilita servicios críticos de frecuencia y tensión.
+            </p>
+          </div>
+          <div class="figure-card">
+            <p class="kpi-label">Organismos y financiamiento verde</p>
+            <p class="prose-muted">
+              El despliegue regional cuenta con asistencia técnica y préstamos concesionales del <strong>BID, Banco Mundial, CAF, Fondo Verde para el Clima, IRENA y OLADE</strong>, facilitando proyectos bancables y microrredes rurales en zonas aisladas.
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 03: POLÍTICA NACIONAL -->
+    <section id="sec-03" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 03</span>
+          <span class="dossier-meta">Política nacional · Arquitectura regulatoria y casos</span>
+        </div>
+        <span class="dossier-meta">Cascada normativa</span>
+      </div>
+
+      <h2 class="section-title">De la norma global al despacho local: cómo las políticas nacionales articulan leyes, subastas y almacenamiento</h2>
+
+      <div class="split-editorial-reverse" style="margin-bottom: var(--space-xl);">
+        <div>
+          <p class="prose">
+            Para que un compromiso internacional se traduzca en megavatios limpios instalados, la ingeniería de la transición energética requiere una <strong>arquitectura regulatoria en tres niveles</strong>. Las leyes eléctricas diseñadas para generación térmica convencional suelen carecer de definición jurídica para activos flexibles como las baterías (BESS), lo que frena inversiones o genera doble cobro por uso de red.
+          </p>
+          <p class="prose">
+            La experiencia comparada demuestra que las políticas nacionales exitosas combinan cuatro pilares: (1) <strong>definición legal clara</strong> del almacenamiento y la generación distribuida, (2) <strong>planificación vinculante</strong> que integre transmisión y almacenamiento como alternativa a nuevas líneas (<em>non-wires alternatives</em>), (3) <strong>subastas dedicadas o híbridas</strong> con contratos a 10–20 años, y (4) <strong>estabilidad regulatoria</strong> (<em>grandfathering</em>) que abarate el costo de capital.
+          </p>
+        </div>
+
+        <!-- SVG 3-Level Regulatory Cascade -->
+        <div class="figure-card">
+          <p class="kpi-label" style="margin-bottom: var(--space-sm);">Arquitectura regulatoria en 3 niveles</p>
+          <svg class="diagram-svg" viewBox="0 0 540 285" role="img" aria-label="Diagrama de los tres niveles de regulación energética: acuerdos globales, políticas nacionales e instrumentos de mercado">
+            <rect x="12" y="10" width="516" height="72" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="24" y="22" width="76" height="22" rx="2" fill="var(--primary-container)"/>
+            <text x="62" y="37" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">NIVEL 1</text>
+            <text x="114" y="37" font-family="Source Serif 4, serif" font-size="15" font-weight="600" fill="var(--on-surface)">Acuerdos Climáticos Globales</text>
+            <text x="24" y="64" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">Acuerdo de París (2015) · ODS 7 · Directrices IPCC / IRENA · COP29</text>
+
+            <line x1="270" y1="82" x2="270" y2="104" stroke="var(--secondary)" stroke-width="2"/>
+            <polygon points="264,100 276,100 270,108" fill="var(--secondary)"/>
+
+            <rect x="12" y="110" width="516" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <rect x="24" y="122" width="76" height="22" rx="2" fill="var(--secondary)"/>
+            <text x="62" y="137" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">NIVEL 2</text>
+            <text x="114" y="137" font-family="Source Serif 4, serif" font-size="15" font-weight="600" fill="var(--on-surface)">Políticas y Metas Nacionales</text>
+            <text x="24" y="164" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">Planes de Descarbonización · Ministerios de Energía · Metas de Electrificación</text>
+
+            <line x1="270" y1="182" x2="270" y2="204" stroke="var(--secondary)" stroke-width="2"/>
+            <polygon points="264,200 276,200 270,208" fill="var(--secondary)"/>
+
+            <rect x="12" y="210" width="516" height="66" rx="6" fill="var(--surface-pine-soft)" stroke="var(--positive)" stroke-width="1.5"/>
+            <rect x="24" y="222" width="76" height="22" rx="2" fill="var(--positive)"/>
+            <text x="62" y="237" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--surface-container-low)">NIVEL 3</text>
+            <text x="114" y="237" font-family="Source Serif 4, serif" font-size="15" font-weight="600" fill="var(--on-surface)">Instrumentos de Mercado (Despliegue Técnico)</text>
+            <text x="24" y="260" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Subastas a largo plazo · Tarifas reguladas (Feed-in) · Medición neta (Net metering)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Country Deep-Dives -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">Modelos de política nacional documentados</span>
+          <span class="tag-chip">Estudios de caso</span>
+        </div>
+        <h3 class="subhead">Casos nacionales y subnacionales: diversificación, marco legal e incentivos</h3>
+
+        <div class="btn-row" style="margin: var(--space-md) 0;" role="tablist" aria-label="Selector de estudio de caso nacional">
+          <button type="button" class="btn is-active" id="case-btn-py" onclick="selectCountryCase('py')" role="tab" aria-selected="true">Paraguay (Diversificación)</button>
+          <button type="button" class="btn" id="case-btn-cl" onclick="selectCountryCase('cl')" role="tab" aria-selected="false">Chile (Referente BESS)</button>
+          <button type="button" class="btn" id="case-btn-ar" onclick="selectCountryCase('ar')" role="tab" aria-selected="false">Argentina y Santa Fe</button>
+          <button type="button" class="btn" id="case-btn-br" onclick="selectCountryCase('br')" role="tab" aria-selected="false">Brasil y México</button>
+          <button type="button" class="btn" id="case-btn-es" onclick="selectCountryCase('es')" role="tab" aria-selected="false">España (Precedente PEN/PER)</button>
+        </div>
+
+        <div id="country-case-panel" aria-live="polite" style="border-top: var(--card-border); padding-top: var(--space-md);">
+          <div class="split-editorial">
+            <div>
+              <span class="tag-chip tag-pine" id="case-tag">Matriz 100 % hidroeléctrica en transición</span>
+              <h4 class="subhead" id="case-title" style="margin-top: var(--space-sm);">Paraguay: de matriz centralizada única a ecosistema energético diversificado</h4>
+              <p class="prose" id="case-body">
+                Paraguay cuenta con una generación eléctrica 100 % renovable, pero altamente centralizada y expuesta a la hidrología estacional y cuencas fluviales. Bajo los lineamientos del Viceministerio de Minas y Energía y el Plan Maestro de ANDE (2024–2043), la política nacional impulsa una diversificación localizada para reforzar la seguridad energética y el desarrollo rural.
+              </p>
+            </div>
+            <div class="aside-box">
+              <p class="aside-title" id="case-box-title">Ejes estratégicos documentados</p>
+              <ul class="regime-list" id="case-points">
+                <li><strong>Región del Chaco:</strong> alto potencial solar fotovoltaico por elevados picos de radiación.</li>
+                <li><strong>Región Oriental:</strong> aprovechamiento de biomasa masiva procedente de residuos agroindustriales (soja, caña de azúcar y sector forestal).</li>
+                <li><strong>Flexibilidad estacional:</strong> previsión de 40 a 70 MWh en almacenamiento con inversiones internacionales (2024–2025).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 27-Country Filterable Explorer -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">Panorama de América Latina y el Caribe · 27 países</span>
+          <span class="tag-chip tag-petrol">Matriz OLADE / BID</span>
+        </div>
+        <h3 class="subhead">Explorador comparado de metas renovables y requerimientos de almacenamiento</h3>
+
+        <div class="controls-bar" style="margin-top: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="country-search">Buscar país o tecnología (ej. Chile, microrredes, 2030)</label>
+            <input type="search" id="country-search" class="text-input" oninput="filterCountries()" placeholder="Escribe un país o palabra clave…">
+          </div>
+          <div>
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Filtrar por nivel de meta renovable</span>
+            <div class="btn-row" role="group" aria-label="Filtros por nivel de meta renovable">
+              <button type="button" class="btn is-active" id="flt-all" onclick="setCountryFilter('all')">Todos (27)</button>
+              <button type="button" class="btn" id="flt-high" onclick="setCountryFilter('high')">≥ 70 % renovable</button>
+              <button type="button" class="btn" id="flt-mid" onclick="setCountryFilter('mid')">15–69 % renovable</button>
+              <button type="button" class="btn" id="flt-bess" onclick="setCountryFilter('bess')">Con meta BESS en MW/MWh</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="dossier-meta" id="country-count-status" style="margin-bottom: var(--space-sm);">Mostrando 27 de 27 países</p>
+
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>País</th>
+                <th>Meta renovable nacional</th>
+                <th>Requerimiento y avance de almacenamiento</th>
+              </tr>
+            </thead>
+            <tbody id="countries-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: MITIGACIÓN DEL EFECTO INVERNADERO -->
+    <section id="sec-04" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 04</span>
+          <span class="dossier-meta">Mitigación climática · Física atmosférica y ciclo de vida</span>
+        </div>
+        <span class="dossier-meta">Gases de efecto invernadero</span>
+      </div>
+
+      <h2 class="section-title">El papel de las energías renovables en la mitigación del efecto invernadero y la reducción de impactos en salud</h2>
+
+      <div class="split-editorial" style="margin-bottom: var(--space-xl);">
+        <div>
+          <p class="prose">
+            El <strong>efecto invernadero</strong> es originalmente un fenómeno natural indispensable: gases como el vapor de agua (H₂O) y el dióxido de carbono (CO₂) absorben parte de la radiación infrarroja emitida por la superficie terrestre y devuelven calor hacia ella, manteniendo la temperatura media del planeta en torno a <strong>15 °C</strong>.
+          </p>
+          <p class="prose">
+            El problema climático surge al desbloquear mediante combustión el carbono geológico almacenado durante millones de años en carbón, petróleo y gas natural. A nivel mundial, los combustibles fósiles aún representan cerca del 64 % de la generación eléctrica tradicional —con el carbón aportando alrededor del 40 % y la mayor cuota de CO₂, además de óxidos de nitrógeno (NOₓ), azufre (SOₓ) y partículas—. Sumado al metano (CH₄), ozono troposférico (O₃), óxido nitroso (N₂O), CFCs y hexafluoruro de azufre (SF₆), esto intensifica el calentamiento global antropogénico.
+          </p>
+          <aside class="aside-box">
+            <p class="aside-title">Cuello de botella termodinámico y solución limpia</p>
+            <p class="prose-muted">
+              Las centrales térmicas convencionales pierden gran parte de la energía al convertir calor en trabajo mecánico (eficiencia de 35–50 %, superada solo en ciclo combinado con &gt;57 %). Las renovables combinadas con almacenamiento eliminan la combustión continua, evitan plantas térmicas de respaldo y permiten descarbonizar la industria pesada mediante hidrógeno y amoníaco verde.
+            </p>
+          </aside>
+        </div>
+
+        <!-- SVG Greenhouse Mechanism -->
+        <div class="figure-card">
+          <p class="kpi-label" style="margin-bottom: var(--space-sm);">Balance radiativo: efecto natural vs. intensificación fósil</p>
+          <svg class="diagram-svg" viewBox="0 0 540 300" role="img" aria-label="Esquema comparativo del efecto invernadero natural a 15 grados Celsius frente al calentamiento global por acumulación de gases de efecto invernadero">
+            <!-- Natural column -->
+            <rect x="12" y="14" width="246" height="272" rx="6" fill="var(--surface-petrol-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="135" y="38" text-anchor="middle" font-family="Source Serif 4, serif" font-size="15" font-weight="600" fill="var(--on-surface)">Equilibrio Natural (~15 °C)</text>
+            <text x="135" y="56" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--secondary)">H₂O + CO₂ NATURALES</text>
+            <!-- Atmosphere band -->
+            <rect x="28" y="82" width="214" height="36" rx="4" fill="var(--surface-petrol-mid)" stroke="var(--secondary)" stroke-dasharray="4 3"/>
+            <text x="135" y="104" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">Pantalla atmosférica permeable</text>
+            <!-- Solar ray in -->
+            <line x1="74" y1="64" x2="74" y2="228" stroke="var(--data-2)" stroke-width="2.5"/>
+            <polygon points="69,224 79,224 74,234" fill="var(--data-2)"/>
+            <text x="82" y="156" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">Radiación solar</text>
+            <!-- IR out -->
+            <line x1="184" y1="234" x2="184" y2="70" stroke="var(--positive)" stroke-width="2.5"/>
+            <polygon points="179,74 189,74 184,64" fill="var(--positive)"/>
+            <text x="192" y="156" font-family="Geist Mono, monospace" font-size="10" fill="var(--positive)">Escape IR</text>
+            <!-- Earth surface -->
+            <rect x="28" y="236" width="214" height="34" rx="4" fill="var(--positive)"/>
+            <text x="135" y="257" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--surface-container-low)">Superficie terrestre estable</text>
+
+            <!-- Anthropogenic column -->
+            <rect x="282" y="14" width="246" height="272" rx="6" fill="var(--surface-brick-soft)" stroke="var(--data-4)" stroke-width="1.5"/>
+            <text x="405" y="38" text-anchor="middle" font-family="Source Serif 4, serif" font-size="15" font-weight="600" fill="var(--on-surface)">Exceso Antropogénico</text>
+            <text x="405" y="56" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--error)">+CO₂, CH₄, N₂O, O₃, CFCs, SF₆</text>
+            <!-- Thick atmosphere band -->
+            <rect x="298" y="76" width="214" height="52" rx="4" fill="var(--surface-brick-mid)" stroke="var(--data-4)" stroke-width="1.5"/>
+            <text x="405" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--error)">Capa densificada de GEI</text>
+            <text x="405" y="116" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--error)">Retención térmica excesiva</text>
+            <!-- Solar ray in -->
+            <line x1="336" y1="64" x2="336" y2="228" stroke="var(--data-2)" stroke-width="2.5"/>
+            <polygon points="331,224 341,224 336,234" fill="var(--data-2)"/>
+            <!-- Trapped IR loop -->
+            <path d="M 412 234 L 412 136 L 456 136 L 456 226" fill="none" stroke="var(--data-4)" stroke-width="2.5"/>
+            <polygon points="451,222 461,222 456,232" fill="var(--data-4)"/>
+            <text x="405" y="182" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--error)">Calor re-emitido</text>
+            <!-- Earth surface -->
+            <rect x="298" y="236" width="214" height="34" rx="4" fill="var(--data-4)"/>
+            <text x="405" y="257" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--surface-container-low)">Calentamiento global progresivo</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- LCA Chart & Table -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">Análisis de Ciclo de Vida (ACV) · Emisiones y salud</span>
+          <span class="tag-chip tag-pine">Evidencia empírica</span>
+        </div>
+        <h3 class="subhead" id="lca-chart-title">Emisiones de ciclo de vida por tecnología (g CO₂ eq / kWh)</h3>
+        <p class="prose-muted">
+          Incluso contabilizando fabricación, transporte y construcción, la solar fotovoltaica (8–83 g CO₂ eq/kWh), la eólica terrestre (7,8–16 g) y la nuclear (5,1–6,4 g) son órdenes de magnitud más limpias y seguras que el carbón, el petróleo y el gas natural (que además arrastra severas emisiones fugitivas de metano).
+        </p>
+
+        <div class="btn-row" style="margin-top: var(--space-md);" role="group" aria-label="Selector de métrica de ciclo de vida">
+          <button type="button" class="btn is-active" id="btn-lca-co2" onclick="setLcaMetric('co2')">Emisiones ACV (g CO₂ eq/kWh)</button>
+          <button type="button" class="btn" id="btn-lca-mort" onclick="setLcaMetric('mort')">Mortalidad (muertes / TWh)</button>
+        </div>
+
+        <div class="chart-shell" style="min-height: 320px;">
+          <canvas id="lcaChart" aria-label="Gráfico comparativo de emisiones de ciclo de vida y mortalidad por fuente de energía"></canvas>
+        </div>
+        <p class="chart-caption">
+          Fuente: Matriz de Impacto y Análisis de Ciclo de Vida (ACV), Global Energy Blueprint. Para rangos (carbón 751–1.095, gas 403–513, solar 8–83, eólica 7,8–16, nuclear 5,1–6,4), las barras muestran el punto medio y la etiqueta detalla el rango exacto.
+        </p>
+      </div>
+
+      <!-- Interactive Mitigation Simulator -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">Laboratorio de escenarios · Sistema eléctrico modelo de 10 TWh/año</span>
+          <span class="tag-chip">Simulador de mitigación</span>
+        </div>
+        <h3 class="subhead">¿Cuánto CO₂ y riesgo sanitario evita cambiar la mezcla eléctrica?</h3>
+        <p class="prose-muted" style="margin-bottom: var(--space-md);">
+          Ajusta la participación porcentual de cada tecnología (los controles se normalizan automáticamente al 100 % para reflejar una demanda anual fija de 10 TWh, equivalente a ~1.140 MW continuos) o carga uno de los escenarios de referencia.
+        </p>
+
+        <div class="btn-row" style="margin-bottom: var(--space-lg);" role="group" aria-label="Escenarios predefinidos del simulador">
+          <button type="button" class="btn" onclick="loadSimPreset('fossil')">Matriz Mundial Tradicional (64 % fósil)</button>
+          <button type="button" class="btn" onclick="loadSimPreset('alc2030')">ALC 2030 (OLADE NET-0)</button>
+          <button type="button" class="btn" onclick="loadSimPreset('alc2050')">ALC 2050 Cero Emisiones</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="slider-stack">
+            <div class="slider-row">
+              <div class="slider-header">
+                <label class="slider-name" for="sl-coal">Carbón sin captura (923 g CO₂/kWh · 24,62 muertes/TWh)</label>
+                <span class="slider-val" id="val-coal">40 %</span>
+              </div>
+              <input type="range" id="sl-coal" min="0" max="100" value="40" oninput="onSimSlider('coal', this.value)">
+            </div>
+            <div class="slider-row">
+              <div class="slider-header">
+                <label class="slider-name" for="sl-gas">Gas ciclo combinado (458 g CO₂/kWh · 2,82 muertes/TWh)</label>
+                <span class="slider-val" id="val-gas">24 %</span>
+              </div>
+              <input type="range" id="sl-gas" min="0" max="100" value="24" oninput="onSimSlider('gas', this.value)">
+            </div>
+            <div class="slider-row">
+              <div class="slider-header">
+                <label class="slider-name" for="sl-solar">Solar fotovoltaica (45,5 g CO₂/kWh · 0,02 muertes/TWh)</label>
+                <span class="slider-val" id="val-solar">10 %</span>
+              </div>
+              <input type="range" id="sl-solar" min="0" max="100" value="10" oninput="onSimSlider('solar', this.value)">
+            </div>
+            <div class="slider-row">
+              <div class="slider-header">
+                <label class="slider-name" for="sl-wind">Eólica onshore (11,9 g CO₂/kWh · 0,04 muertes/TWh)</label>
+                <span class="slider-val" id="val-wind">10 %</span>
+              </div>
+              <input type="range" id="sl-wind" min="0" max="100" value="10" oninput="onSimSlider('wind', this.value)">
+            </div>
+            <div class="slider-row">
+              <div class="slider-header">
+                <label class="slider-name" for="sl-hydro">Hidroeléctrica / otras bajas en carbono (~15 g CO₂/kWh)</label>
+                <span class="slider-val" id="val-hydro">16 %</span>
+              </div>
+              <input type="range" id="sl-hydro" min="0" max="100" value="16" oninput="onSimSlider('hydro', this.value)">
+            </div>
+            <p class="prose-muted" id="sim-balance-note" style="font-family: var(--font-label); font-size: 0.78rem;">
+              Mezcla normalizada: 100 % · Capacidad renovable variable (Solar + Eólica): 20 %
+            </p>
+          </div>
+
+          <div>
+            <div class="sim-outputs">
+              <div class="sim-stat">
+                <span class="dossier-meta">Emisiones anuales ACV</span>
+                <div class="sim-stat-num" id="out-co2">4,87 Mt</div>
+                <p class="prose-muted" id="out-intensity">487 g CO₂ eq/kWh promedio</p>
+              </div>
+              <div class="sim-stat sim-stat--positive">
+                <span class="dossier-meta">Reducción vs. línea base fósil</span>
+                <div class="sim-stat-num" id="out-saved">0 %</div>
+                <p class="prose-muted" id="out-saved-mt">0,00 Mt CO₂ evitadas/año</p>
+              </div>
+              <div class="sim-stat">
+                <span class="dossier-meta">Riesgo sanitario (ACV)</span>
+                <div class="sim-stat-num" id="out-deaths">105,3</div>
+                <p class="prose-muted">muertes anuales estimadas por 10 TWh</p>
+              </div>
+              <div class="sim-stat">
+                <span class="dossier-meta">Respaldo BESS sugerido (IEA 18 %)</span>
+                <div class="sim-stat-num" id="out-storage">0,18 GW</div>
+                <p class="prose-muted">por cada GW solar/eólico agregado</p>
+              </div>
+            </div>
+
+            <aside class="aside-box" style="margin-top: var(--space-md);">
+              <p class="aside-title">Estrategias complementarias de mitigación y economía circular</p>
+              <p class="prose-muted">
+                Estabilizar la atmósfera hacia 550 ppm cuesta alrededor del <strong>1 % del PIB mundial</strong> (frente a hasta 20 % por inacción), pero exige medidas simultáneas: eficiencia en demanda (ej. alumbrado LED que recorta consumo mensual de 1.125 kWh a 450 kWh por bloque de 25 luminarias), estufas de biomasa de alta eficiencia (70 % vs. 30 % en hogar abierto), cogeneración, hidrógeno y amoníaco verde para siderurgia/transporte, y normas de reciclaje para palas eólicas, paneles degradados y baterías de litio.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="sources-footer">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Fuentes</span>
+        <span class="dossier-meta">Documentación base de la Unidad V</span>
+      </div>
+      <ul class="sources-list">
+        <li><strong>Libro Blanco del Almacenamiento de Energía en América Latina y el Caribe</strong> — OLADE, IEA (STEPS/NZE), COP29 y matrices regulatorias de 27 países de ALC.</li>
+        <li><strong>Manual de Energías Renovables para Municipios y Comunas</strong> — Secretaría de Estado de la Energía (Santa Fe, Argentina): tratados internacionales, legislación nacional/provincial, eficiencia y efecto invernadero.</li>
+        <li><strong>Global Energy Blueprint &amp; Ingeniería de la Transición Energética</strong> — Análisis de Ciclo de Vida (ACV), cambio de régimen material, cascada regulatoria en 3 niveles y Caso Paraguay.</li>
+        <li><strong>El Libro de las Energías Renovables &amp; Energías Alternativas</strong> — Crisis petrolera de 1973, pérdidas de conversión energética y precedentes de planificación española (PEN 1979/83/91 y PER 1986).</li>
+        <li><strong>Tecnologías de Generación de Energía Eléctrica</strong> — Estructura eléctrica mundial, límites termodinámicos y costo económico de estabilización climática frente a la inacción.</li>
+      </ul>
+    </footer>
+  </main>
+
+  <script>
+    /* Read design tokens from CSS :root so zero hex values live in JS */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    var COLORS = {
+      data1: getToken('--data-1'),
+      data2: getToken('--data-2'),
+      data3: getToken('--data-3'),
+      data4: getToken('--data-4'),
+      context: getToken('--data-context'),
+      ink: getToken('--on-surface'),
+      muted: getToken('--on-surface-variant'),
+      border: getToken('--outline-variant'),
+      surface: getToken('--surface-container-low')
+    };
+
+    /* ------------------------------------------------------------
+       SECTION 01: WORLD & LAC PROJECTIONS CHART
+    ------------------------------------------------------------ */
+    var worldChartInstance = null;
+
+    var projectionConfigs = {
+      olade: {
+        title: `América Latina y el Caribe: evolución de matriz hacia NET-0 (2022–2050)`,
+        desc: `En el escenario de cero emisiones netas (NET-0) de OLADE, solar y eólica pasan de 17 % conjunto en 2022 a 42 % en 2030 y 61 % en 2050, reduciendo petróleo y carbón de 15 % a 1 %.`,
+        note: `Fuente: OLADE Prospectiva Energética 2050 (Libro Blanco del Almacenamiento en ALC). Porcentajes de capacidad instalada eléctrica en ALC.`,
+        type: `bar`,
+        labels: [`2022 (Base)`, `2030 (NET-0)`, `2050 (NET-0)`],
+        datasets: [
+          { label: `Solar (%)`, data: [9, 22, 32], backgroundColor: COLORS.data2 },
+          { label: `Eólica (%)`, data: [8, 20, 29], backgroundColor: COLORS.data1 },
+          { label: `Hidroeléctrica (%)`, data: [40, 30, 18], backgroundColor: COLORS.data3 },
+          { label: `Gas Natural (%)`, data: [22, 19, 16], backgroundColor: COLORS.context },
+          { label: `Petróleo + Carbón (%)`, data: [15, 4.5, 1], backgroundColor: COLORS.data4 },
+          { label: `Biomasa, Geo, Nuc, H₂ (%)`, data: [6.5, 4.4, 3.7], backgroundColor: COLORS.muted }
+        ],
+        stacked: true,
+        ySuffix: `%`
+      },
+      olade_gw: {
+        title: `Capacidad instalada eléctrica total en ALC: BAU vs. NET-0 (GW)`,
+        desc: `Desde 496 GW (2022) y 520 GW (2023), la región debe crecer a 825 GW en 2030 y cuadruplicarse hasta 2.155 GW en 2050 para alcanzar carbono neutralidad (NET-0).`,
+        note: `Fuente: OLADE Prospectiva 2050. Para acompañar +241 GW (2030) y +460 GW (2035) solar/eólicos, la tasa IEA del 18 % sugiere 43–51 GW de almacenamiento al 2030.`,
+        type: `bar`,
+        labels: [`2022`, `2030`, `2035`, `2040`, `2045`, `2050`],
+        datasets: [
+          { label: `Escenario BAU (GW)`, data: [496, 736, 915, 1111, 1324, 1549], backgroundColor: COLORS.context },
+          { label: `Escenario NET-0 (GW)`, data: [496, 825, 1123, 1455, 1798, 2155], backgroundColor: COLORS.data1 }
+        ],
+        stacked: false,
+        ySuffix: ` GW`
+      },
+      iea: {
+        title: `Meta Global 2030 (IEA / COP29): expansión 3× renovables y 6× almacenamiento`,
+        desc: `Para pasar de 3.500 GW a 10.500 GW renovables en 2030 (+7.000 GW), el sistema eléctrico mundial requiere aumentar el almacenamiento de 250 GW a 1.500 GW (+1.250 GW).`,
+        note: `Fuente: Agencia Internacional de Energía (IEA) y Compromiso de Almacenamiento y Redes COP29 (2024). Relación global: 0,18 GW de almacenamiento por GW renovable.`,
+        type: `bar`,
+        labels: [`Renovables 2022`, `Renovables Meta 2030 (3×)`, `Almacenamiento 2022`, `Almacenamiento Meta 2030 (6×)`],
+        datasets: [
+          {
+            label: `Capacidad Global (GW)`,
+            data: [3500, 10500, 250, 1500],
+            backgroundColor: [COLORS.context, COLORS.data1, COLORS.context, COLORS.data2]
+          }
+        ],
+        stacked: false,
+        ySuffix: ` GW`
+      }
+    };
+
+    function setWorldProjection(key) {
+      var cfg = projectionConfigs[key];
+      if (!cfg) return;
+
+      var btns = {
+        olade: document.getElementById('btn-proj-olade'),
+        olade_gw: document.getElementById('btn-proj-olade-gw'),
+        iea: document.getElementById('btn-proj-iea')
+      };
+      Object.keys(btns).forEach(function (k) {
+        if (btns[k]) {
+          btns[k].classList.toggle('is-active', k === key);
+        }
+      });
+
+      var titleEl = document.getElementById('world-chart-title');
+      var descEl = document.getElementById('world-chart-desc');
+      var noteEl = document.getElementById('world-chart-note');
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (descEl) descEl.textContent = cfg.desc;
+      if (noteEl) noteEl.textContent = cfg.note;
+
+      renderWorldChart(cfg);
+    }
+
+    function renderWorldChart(cfg) {
+      var canvas = document.getElementById('worldProjectionChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      if (worldChartInstance) {
+        worldChartInstance.destroy();
+      }
+
+      worldChartInstance = new Chart(canvas, {
+        type: cfg.type,
+        data: {
+          labels: cfg.labels,
+          datasets: cfg.datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: COLORS.ink,
+                font: { family: "'Geist Mono', monospace", size: 11 },
+                boxWidth: 12
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.dataset.label + ': ' + ctx.parsed.y + cfg.ySuffix;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: cfg.stacked,
+              grid: { display: false },
+              ticks: {
+                color: COLORS.ink,
+                font: { family: "'Geist Mono', monospace", size: 11 }
+              }
+            },
+            y: {
+              stacked: cfg.stacked,
+              beginAtZero: true,
+              grid: { color: COLORS.border },
+              ticks: {
+                color: COLORS.muted,
+                font: { family: "'Geist Mono', monospace", size: 11 },
+                callback: function (value) {
+                  return value + cfg.ySuffix;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------
+       SECTION 02: INTERNATIONAL TREATIES TIMELINE
+    ------------------------------------------------------------ */
+    var treatiesData = [
+      {
+        kicker: `Hito 01 · Naciones Unidas`,
+        badge: `Río de Janeiro, 1992`,
+        title: `Cumbre de la Tierra: Programa Agenda 21 y CMNUCC`,
+        summary: `La Conferencia de las Naciones Unidas sobre el Medio Ambiente y el Desarrollo estableció la Convención Marco sobre el Cambio Climático (CMNUCC) y el Programa Agenda 21, comprometiendo a los Estados a mitigar problemas ambientales globales y revisar sus fuentes de abastecimiento.`,
+        mandate: `Aumentar la contribución de sistemas energéticos ecológicamente racionales, nuevos y renovables, de manera económicamente eficiente según las características sociales, físicas y políticas de cada país.`,
+        impact: `Inspiró ratificaciones legislativas nacionales (como la Ley 24.295/93 en Argentina) e inauguró el ciclo anual de cumbres climáticas (COP).`
+      },
+      {
+        kicker: `Hito 02 · Cooperación Técnica`,
+        badge: `Estatuto IRENA, 2009`,
+        title: `Creación de la Agencia Internacional para las Energías Renovables (IRENA)`,
+        summary: `Institucionalizó una agencia intergubernamental dedicada exclusivamente a promover la adopción generalizada y el uso sostenible de todas las formas de energía renovable a nivel mundial.`,
+        mandate: `Proveer datos técnicos confiables de potencial renovable, apoyar marcos regulatorios nacionales y facilitar la transferencia tecnológica hacia economías en desarrollo.`,
+        impact: `Actúa junto con OLADE y bancos multilaterales en América Latina y el Caribe para estructurar proyectos de almacenamiento, microrredes y capacitación local.`
+      },
+      {
+        kicker: `Hito 03 · Desarrollo Sustentable`,
+        badge: `Río+20, 2012`,
+        title: `Conferencia de la ONU sobre Desarrollo Sostenible: "El futuro que queremos"`,
+        summary: `Veinte años después de la primera Cumbre de Río, los Estados renovaron el compromiso de conciliar crecimiento económico, equidad social y preservación ambiental sin comprometer a las generaciones futuras.`,
+        mandate: `Consolidar la energía renovable como nuevo paradigma de desarrollo sustentable sobre tres pilares interdependientes y sinérgicos: económico, social y ambiental.`,
+        impact: `Reforzó planes estratégicos subnacionales y programas públicos de transición energética en municipios y gobiernos locales.`
+      },
+      {
+        kicker: `Hito 04 · Marco Vinculante`,
+        badge: `París y ODS 7, 2015`,
+        title: `Acuerdo de París, Objetivos de Desarrollo Sostenible (ODS 7) y directrices IPCC`,
+        summary: `El Acuerdo de París estableció compromisos climáticos nacionales (NDC) para limitar el calentamiento global, articulados con el ODS 7 (energía asequible y no contaminante) y la evaluación científica del IPCC.`,
+        mandate: `Descarbonizar las matrices eléctricas evitando centrales térmicas de respaldo mediante fuentes limpias integradas con almacenamiento de energía.`,
+        impact: `En América Latina y el Caribe, el Acuerdo de París funciona como ancla de Nivel 1 que justifica metas nacionales hacia 2030 y 2050 y habilita acceso al Fondo Verde para el Clima.`
+      },
+      {
+        kicker: `Hito 05 · Flexibilidad de Red`,
+        badge: `COP29, 2024`,
+        title: `Compromiso de Almacenamiento y Redes de Energía (Meta 6× al 2030)`,
+        summary: `Basado en modelizaciones de la IEA, el compromiso global adoptado a fines de 2024 fija multiplicar por seis la capacidad mundial de almacenamiento eléctrico sobre niveles de 2022 para sostener la expansión renovable.`,
+        mandate: `Alcanzar 1.500 GW de almacenamiento mundial en 2030 (frente a 250 GW en 2022) para acompañar 10.500 GW de energías renovables (3×), gestionando intermitencia y congestión de redes.`,
+        impact: `Acelera licitaciones de baterías (BESS), bombeo hidráulico e hidrógeno verde en países líderes como Chile, Brasil, México, Argentina y Honduras.`
+      }
+    ];
+
+    function selectTreaty(idx) {
+      var item = treatiesData[idx];
+      if (!item) return;
+
+      for (var i = 0; i < treatiesData.length; i++) {
+        var btn = document.getElementById('tl-btn-' + i);
+        if (btn) {
+          btn.classList.toggle('is-active', i === idx);
+          btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        }
+      }
+
+      var kickerEl = document.getElementById('treaty-kicker');
+      var badgeEl = document.getElementById('treaty-badge');
+      var titleEl = document.getElementById('treaty-title');
+      var summaryEl = document.getElementById('treaty-summary');
+      var mandateEl = document.getElementById('treaty-mandate');
+      var impactEl = document.getElementById('treaty-impact');
+
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (titleEl) titleEl.textContent = item.title;
+      if (summaryEl) summaryEl.textContent = item.summary;
+      if (mandateEl) mandateEl.textContent = item.mandate;
+      if (impactEl) impactEl.textContent = item.impact;
+    }
+
+    /* ------------------------------------------------------------
+       SECTION 03: COUNTRY CASE DEEP-DIVES
+    ------------------------------------------------------------ */
+    var countryCases = {
+      py: {
+        tag: `Matriz 100 % hidroeléctrica en transición`,
+        title: `Paraguay: de matriz centralizada única a ecosistema energético diversificado`,
+        body: `Paraguay cuenta con una generación eléctrica 100 % renovable, pero altamente centralizada y expuesta a la hidrología estacional y cuencas fluviales. Bajo los lineamientos del Viceministerio de Minas y Energía y el Plan Maestro de ANDE (2024–2043), la política nacional impulsa una diversificación localizada para reforzar la seguridad energética y el desarrollo rural.`,
+        boxTitle: `Ejes estratégicos documentados`,
+        points: [
+          `<strong>Región del Chaco:</strong> alto potencial solar fotovoltaico por elevados picos de radiación.`,
+          `<strong>Región Oriental:</strong> aprovechamiento de biomasa masiva procedente de residuos agroindustriales (soja, caña de azúcar y sector forestal).`,
+          `<strong>Flexibilidad estacional:</strong> previsión de 40 a 70 MWh en almacenamiento con inversiones internacionales (2024–2025).`
+        ]
+      },
+      cl: {
+        tag: `Líder regional en marco regulatorio BESS`,
+        title: `Chile: paquete integral de ley, mercado, transmisión y metas explícitas`,
+        body: `Chile estableció un marco jurídico coherente a través de la Ley 21.505 (2022), los Decretos Supremos 70 (2024) y 125 (2025) y la norma técnica RGR 06/2024. Reconoce al almacenamiento como instalación eléctrica independiente con derechos y obligaciones propias, eliminando la ambigüedad frente al doble cobro por uso de red.`,
+        boxTitle: `Resultados y metas verificadas`,
+        points: [
+          `<strong>Capacidad y meta:</strong> 1.105 MW instalados a junio de 2025; meta de 2 GW de BESS a 2030 (aspirando a 2.000 MW en octubre de 2025 y 6.000 MW en cartera; Oasis de Atacama ~11 GWh).`,
+          `<strong>Ingresos multifuncionales:</strong> arbitraje en mercado spot, pagos fijos por capacidad, regulación de frecuencia y black-start.`,
+          `<strong>Planificación:</strong> el Plan de Expansión de la Transmisión incorpora BESS para reducir vertimientos solares en el Norte Grande.`
+        ]
+      },
+      ar: {
+        tag: `Federalismo energético y licitaciones híbridas`,
+        title: `Argentina y Santa Fe: legislación nacional, subasta AlmaGBA y política subnacional`,
+        body: `Argentina articula competencias entre la Nación y las provincias (Constitución Nacional Arts. 41 y 124). A nivel federal destacan las leyes 25.019/98, 26.190/06 y 27.191 (meta de 20 % eléctrico renovable al 2025), el programa PRONUREE (Decreto 140/07), la prohibición de lámparas incandescentes (Ley 26.473/09) y las recientes licitaciones AlmaGBA y Res. SE 67/2025.`,
+        boxTitle: `Despliegue federal y provincial`,
+        points: [
+          `<strong>Licitación AlmaGBA (2025):</strong> adjudicó 667 MW BESS en el AMBA (superando la meta inicial de 500 MW, con opción de +222 MW) para entrar en operación en 12–18 meses.`,
+          `<strong>Santa Fe (Leyes 12.503/05, 12.692/06 y 13.240/11):</strong> Régimen Promocional Provincial, Secretaría de Estado de la Energía, programa "Un Sol para tu Techo" y créditos Línea Verde.`,
+          `<strong>Eficiencia municipal:</strong> reemplazo de alumbrado de vapor de sodio (150 W) por LED (60 W), reduciendo el consumo de 1.125 a 450 kWh/mes por cada 25 columnas.`
+        ]
+      },
+      br: {
+        tag: `Mercados de escala continental`,
+        title: `Brasil y México: planificación decenal y obligatoriedad de respaldo en baterías`,
+        body: `Brasil combina gran capacidad hidroeléctrica con expansión solar/eólica (meta de 45 % de energía total y 84 % de electricidad renovable al 2030), integrando 685 MWh de BESS, bombeo hidráulico y el programa "Mais Armazenamento" en el PDE 2032. En marzo de 2025, México dio un salto regulatorio inédito mediante el Acuerdo A/113/2024 de la CNE y las DACG 2025.`,
+        boxTitle: `Instrumentos clave en ambos países`,
+        points: [
+          `<strong>Brasil (ANEEL / MME):</strong> resoluciones 954/2021 y 1.059/2023; proyectos no-cables (non-wires) operados por ISA CTEEP y pilotos en sistemas aislados de la Amazonía (Roraima y Manaus).`,
+          `<strong>México (CNE / PRODESEN):</strong> reconocimiento de 5 modalidades de Sistemas de Almacenamiento de Energía (SAE) en el Mercado Eléctrico Mayorista.`,
+          `<strong>Mandato híbrido mexicano (2025):</strong> obligación de incluir BESS equivalente al 30 % de capacidad (mínimo 3 horas) en nuevas plantas solares y eólicas, apuntando a 574 MW en 2028 (ej. Puerto Peñasco: 300 MW solar + 103 MW BESS).`
+        ]
+      },
+      es: {
+        tag: `Antecedente histórico de planificación (1979–2000)`,
+        title: `España: respuesta temprana al shock petrolero mediante el PEN y el primer PER`,
+        body: `La experiencia española tras la crisis energética ilustra los desafíos tempranos de las políticas nacionales. El Plan Energético Nacional (PEN) de 1979 y su revisión 1983/92 buscaron reducir la dependencia del crudo mediante precios a coste real, eliminación de subvenciones y diversificación hacia recursos autóctonos.`,
+        boxTitle: `Lecciones del caso español`,
+        points: [
+          `<strong>Primer PER (1986):</strong> reconoció la dificultad inicial de cuantificar con exactitud la oferta y demanda renovable, justo antes del hundimiento del crudo en 1987 a precios de 1973.`,
+          `<strong>PEN 1991–2000 y PAEE:</strong> integró un Plan de Ahorro y Eficiencia Energética, cogeneración y renovables.`,
+          `<strong>Resultado a 1997:</strong> la aportación renovable alcanzó 7,5 millones de tep, superando el 7 % del consumo de energía primaria en España.`
+        ]
+      }
+    };
+
+    function selectCountryCase(key) {
+      var data = countryCases[key];
+      if (!data) return;
+
+      var keys = ['py', 'cl', 'ar', 'br', 'es'];
+      keys.forEach(function (k) {
+        var btn = document.getElementById('case-btn-' + k);
+        if (btn) {
+          btn.classList.toggle('is-active', k === key);
+          btn.setAttribute('aria-selected', k === key ? 'true' : 'false');
+        }
+      });
+
+      var tagEl = document.getElementById('case-tag');
+      var titleEl = document.getElementById('case-title');
+      var bodyEl = document.getElementById('case-body');
+      var boxTitleEl = document.getElementById('case-box-title');
+      var pointsEl = document.getElementById('case-points');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (boxTitleEl) boxTitleEl.textContent = data.boxTitle;
+      if (pointsEl) {
+        pointsEl.innerHTML = data.points.map(function (p) {
+          return '<li>' + p + '</li>';
+        }).join('');
+      }
+    }
+
+    /* ------------------------------------------------------------
+       SECTION 03: 27-COUNTRY LAC MATRIX EXPLORER
+    ------------------------------------------------------------ */
+    var lacCountries = [
+      { country: `Argentina`, tier: `mid`, hasBess: true, target: `20 % de electricidad renovable al 2025 (Ley 27.191)`, storage: `Mejorar confiabilidad, reducir costos marginales y cubrir picos. Licitación AlmaGBA adjudicó 667 MW BESS en AMBA.` },
+      { country: `Barbados`, tier: `high`, hasBess: false, target: `100 % de generación renovable al 2030`, storage: `BESS para estabilizar la red eléctrica y facilitar la transición energética insular.` },
+      { country: `Belice`, tier: `high`, hasBess: false, target: `85 % de electricidad con fuentes renovables al 2030`, storage: `Microrredes y sistemas solares con almacenamiento para comunidades rurales.` },
+      { country: `Bolivia`, tier: `high`, hasBess: false, target: `79 % de electricidad con renovables al 2040 (Estrategia Nacional)`, storage: `Evaluación de soluciones tecnológicas para estabilidad del sistema eléctrico.` },
+      { country: `Brasil`, tier: `high`, hasBess: true, target: `45 % de energía total y 84 % de electricidad renovable al 2030`, storage: `Rebombeo hidráulico y 685 MWh instalados en BESS; proyectos de bombeo + baterías con meta de 1 GWh a 2030.` },
+      { country: `Chile`, tier: `high`, hasBess: true, target: `70 % de generación eléctrica renovable al 2030`, storage: `1 GW BESS operativo (1.105 MW a jun. 2025), meta de 2 GW a 2030 y al menos 1.500 MWh en desarrollo.` },
+      { country: `Colombia`, tier: `mid`, hasBess: false, target: `30 % de participación renovable no convencional al 2030`, storage: `Necesidad identificada de realizar estudios técnicos para determinar requerimientos del sistema.` },
+      { country: `Costa Rica`, tier: `high`, hasBess: false, target: `Matriz eléctrica 99 % renovable mantenida al 2030`, storage: `Almacenamiento orientado a gestionar la variabilidad estacional e hídrica.` },
+      { country: `Cuba`, tier: `mid`, hasBess: true, target: `24 % de participación renovable en la matriz energética al 2030`, storage: `Baterías para respaldo y estabilidad en red insular: 200 MW de BESS planificados, 10 MW instalados.` },
+      { country: `Ecuador`, tier: `mid`, hasBess: false, target: `35 % de electricidad renovable no convencional al 2030`, storage: `Integración de almacenamiento en redes aisladas y sistemas híbridos.` },
+      { country: `El Salvador`, tier: `mid`, hasBess: true, target: `60 % de generación eléctrica renovable al 2026`, storage: `BESS para estabilidad de red y respaldo solar: 14 MW / 10 MWh operativos.` },
+      { country: `Grenada`, tier: `high`, hasBess: false, target: `100 % de electricidad renovable y transporte al 2030`, storage: `BESS en aeropuerto, microrredes en islas y almacenamiento distribuido.` },
+      { country: `Guatemala`, tier: `high`, hasBess: false, target: `80 % de electricidad renovable al 2030`, storage: `Sistemas de almacenamiento para confiabilidad y regulación del sistema.` },
+      { country: `Guyana`, tier: `high`, hasBess: true, target: `70 % de electricidad renovable al 2035 (LCDS 2030)`, storage: `Microrredes y proyectos híbridos solares en zonas rurales; 34 MWh ya comprometidos.` },
+      { country: `Haití`, tier: `mid`, hasBess: false, target: `35 % de cobertura eléctrica con enfoque renovable al 2030`, storage: `Microrredes solares con BESS para hospitales, comunidades y sectores industriales.` },
+      { country: `Honduras`, tier: `mid`, hasBess: true, target: `60 % de generación renovable`, storage: `BESS en red e híbridos solares para respaldo nocturno; proyecto de 75 MW / 300 MWh BESS adjudicado (2025).` },
+      { country: `Jamaica`, tier: `mid`, hasBess: true, target: `50 % de energía renovable en generación eléctrica al 2030`, storage: `BESS para regulación de frecuencia; meta regulatoria de 493 MW (2 h, ~986 MWh) hasta 2041.` },
+      { country: `México`, tier: `mid`, hasBess: true, target: `35 % de generación limpia (Ley de Transición Energética)`, storage: `PV + BESS híbridos y DACG 2025; obligatoriedad de 30 % BESS (3 h) apuntando a 574 MW a 2028.` },
+      { country: `Nicaragua`, tier: `mid`, hasBess: false, target: `52 % de participación renovable al 2023 y meta creciente`, storage: `Almacenamiento orientado a electrificación rural y microrredes.` },
+      { country: `Panamá`, tier: `high`, hasBess: true, target: `70 % de generación renovable al 2050 (Ley 6 de 2020)`, storage: `Licitaciones que integran almacenamiento; al menos 50 MW / 200 MWh considerados en licitaciones.` },
+      { country: `Paraguay`, tier: `high`, hasBess: true, target: `100 % de electricidad renovable alcanzada (hidroeléctrica)`, storage: `Complemento para flexibilidad estacional y diversificación solar/biomasa; 40–70 MWh previstos (2024–2025).` },
+      { country: `Perú`, tier: `mid`, hasBess: false, target: `15 % de participación renovable no convencional al 2030`, storage: `Apoyo a fuentes variables y nueva regulación para sistemas BESS.` },
+      { country: `República Dominicana`, tier: `mid`, hasBess: true, target: `25 % renovable al 2025; 30 % al 2030`, storage: `Estabilización de red e intermitencia; 200 MW / 400 MWh en subastas (2024).` },
+      { country: `Surinam`, tier: `high`, hasBess: true, target: `Electrificación rural 100 % renovable con microrredes al 2030`, storage: `Microrredes híbridas térmicas y baterías en aldeas indígenas (~5,3 GWh/año combinados).` },
+      { country: `Trinidad y Tobago`, tier: `mid`, hasBess: false, target: `30 % de capacidad instalada en renovables al 2030`, storage: `Microrredes y potencial manufactura local de baterías.` },
+      { country: `Uruguay`, tier: `high`, hasBess: false, target: `Matriz eléctrica 98 % renovable sostenida desde 2018`, storage: `Según estudios realizados no se ha identificado necesidad actual de incorporar almacenamiento.` },
+      { country: `Venezuela`, tier: `mid`, hasBess: false, target: `Propuesta de diversificación renovable (sin meta cuantitativa clara)`, storage: `Exploración preliminar de almacenamiento gravitacional y baterías.` }
+    ];
+
+    var currentCountryFilter = 'all';
+
+    function setCountryFilter(filterKey) {
+      currentCountryFilter = filterKey;
+      var ids = {
+        all: 'flt-all',
+        high: 'flt-high',
+        mid: 'flt-mid',
+        bess: 'flt-bess'
+      };
+      Object.keys(ids).forEach(function (k) {
+        var el = document.getElementById(ids[k]);
+        if (el) el.classList.toggle('is-active', k === filterKey);
+      });
+      filterCountries();
+    }
+
+    function filterCountries() {
+      var searchInput = document.getElementById('country-search');
+      var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var tbody = document.getElementById('countries-tbody');
+      var statusEl = document.getElementById('country-count-status');
+      if (!tbody) return;
+
+      var filtered = lacCountries.filter(function (row) {
+        var matchesTier = true;
+        if (currentCountryFilter === 'high') matchesTier = row.tier === 'high';
+        else if (currentCountryFilter === 'mid') matchesTier = row.tier === 'mid';
+        else if (currentCountryFilter === 'bess') matchesTier = row.hasBess === true;
+
+        var matchesSearch = !query ||
+          row.country.toLowerCase().indexOf(query) !== -1 ||
+          row.target.toLowerCase().indexOf(query) !== -1 ||
+          row.storage.toLowerCase().indexOf(query) !== -1;
+
+        return matchesTier && matchesSearch;
+      });
+
+      if (statusEl) {
+        statusEl.textContent = 'Mostrando ' + filtered.length + ' de ' + lacCountries.length + ' países';
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="color: var(--on-surface-variant); padding: var(--space-lg);">No se encontraron países para el filtro o búsqueda actual. Prueba limpiar el buscador o seleccionar "Todos (27)".</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (row) {
+        return '<tr>' +
+          '<td><strong>' + row.country + '</strong></td>' +
+          '<td>' + row.target + '</td>' +
+          '<td>' + row.storage + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+
+    /* ------------------------------------------------------------
+       SECTION 04: LCA CHART
+    ------------------------------------------------------------ */
+    var lcaChartInstance = null;
+
+    var lcaConfigs = {
+      co2: {
+        title: `Emisiones de ciclo de vida por tecnología (g CO₂ eq / kWh)`,
+        labels: [`Carbón (751–1.095)`, `Petróleo (~700)`, `Gas C. Combinado (403–513)`, `Solar FV (8–83)`, `Eólica Onshore (7,8–16)`, `Nuclear (5,1–6,4)`],
+        data: [923, 700, 458, 45.5, 11.9, 5.75],
+        colors: [COLORS.data4, COLORS.data4, COLORS.data2, COLORS.data3, COLORS.data1, COLORS.data1],
+        unit: ` g CO₂ eq/kWh`,
+        seriesName: `Emisión media ACV (g CO₂ eq/kWh)`
+      },
+      mort: {
+        title: `Mortalidad asociada por teravatio-hora generado (muertes / TWh)`,
+        labels: [`Carbón (24,62)`, `Petróleo (18,43)`, `Gas C. Combinado (2,82)`, `Eólica Onshore (0,04)`, `Nuclear (0,03)`, `Solar FV (0,02)`],
+        data: [24.62, 18.43, 2.82, 0.04, 0.03, 0.02],
+        colors: [COLORS.data4, COLORS.data4, COLORS.data2, COLORS.data1, COLORS.data1, COLORS.data3],
+        unit: ` muertes/TWh`,
+        seriesName: `Mortalidad (muertes / TWh)`
+      }
+    };
+
+    function setLcaMetric(metric) {
+      var cfg = lcaConfigs[metric];
+      if (!cfg) return;
+
+      var btnCo2 = document.getElementById('btn-lca-co2');
+      var btnMort = document.getElementById('btn-lca-mort');
+      if (btnCo2) btnCo2.classList.toggle('is-active', metric === 'co2');
+      if (btnMort) btnMort.classList.toggle('is-active', metric === 'mort');
+
+      var titleEl = document.getElementById('lca-chart-title');
+      if (titleEl) titleEl.textContent = cfg.title;
+
+      renderLcaChart(cfg);
+    }
+
+    function renderLcaChart(cfg) {
+      var canvas = document.getElementById('lcaChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      if (lcaChartInstance) {
+        lcaChartInstance.destroy();
+      }
+
+      lcaChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: cfg.labels,
+          datasets: [{
+            label: cfg.seriesName,
+            data: cfg.data,
+            backgroundColor: cfg.colors,
+            borderRadius: 3
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.parsed.x + cfg.unit;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: COLORS.border },
+              ticks: {
+                color: COLORS.muted,
+                font: { family: "'Geist Mono', monospace", size: 11 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: COLORS.ink,
+                font: { family: "'Plus Jakarta Sans', sans-serif", size: 12, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------
+       SECTION 04: MITIGATION MIX SIMULATOR (10 TWh / YEAR)
+    ------------------------------------------------------------ */
+    var simMix = { coal: 40, gas: 24, solar: 10, wind: 10, hydro: 16 };
+
+    var simFactors = {
+      coal: { co2: 923, mort: 24.62 },
+      gas: { co2: 458, mort: 2.82 },
+      solar: { co2: 45.5, mort: 0.02 },
+      wind: { co2: 11.9, mort: 0.04 },
+      hydro: { co2: 15.0, mort: 0.03 }
+    };
+
+    var simPresets = {
+      fossil: { coal: 40, gas: 24, solar: 10, wind: 10, hydro: 16 },
+      alc2030: { coal: 2, gas: 19, solar: 22, wind: 20, hydro: 37 },
+      alc2050: { coal: 0, gas: 16, solar: 32, wind: 29, hydro: 23 }
+    };
+
+    function loadSimPreset(name) {
+      var p = simPresets[name];
+      if (!p) return;
+      simMix = { coal: p.coal, gas: p.gas, solar: p.solar, wind: p.wind, hydro: p.hydro };
+      syncSimSliders();
+      updateSimOutputs();
+    }
+
+    function onSimSlider(key, rawVal) {
+      simMix[key] = Number(rawVal);
+      syncSimSliders();
+      updateSimOutputs();
+    }
+
+    function syncSimSliders() {
+      Object.keys(simMix).forEach(function (k) {
+        var sl = document.getElementById('sl-' + k);
+        if (sl) sl.value = simMix[k];
+      });
+    }
+
+    function updateSimOutputs() {
+      var total = simMix.coal + simMix.gas + simMix.solar + simMix.wind + simMix.hydro;
+      if (total <= 0) total = 1;
+
+      var norm = {};
+      Object.keys(simMix).forEach(function (k) {
+        norm[k] = (simMix[k] / total) * 100;
+        var label = document.getElementById('val-' + k);
+        if (label) label.textContent = norm[k].toFixed(1).replace('.', ',') + ' %';
+      });
+
+      var avgCo2 = 0;
+      var avgMort = 0;
+      Object.keys(norm).forEach(function (k) {
+        var share = norm[k] / 100;
+        avgCo2 += share * simFactors[k].co2;
+        avgMort += share * simFactors[k].mort;
+      });
+
+      // 10 TWh = 10,000,000,000 kWh; 1 Mt = 1e12 g -> factor 0.01
+      var annualMt = avgCo2 * 0.01;
+      var baseAnnualMt = (0.40 * 923 + 0.24 * 458 + 0.10 * 45.5 + 0.10 * 11.9 + 0.16 * 15) * 0.01;
+      var savedMt = Math.max(0, baseAnnualMt - annualMt);
+      var savedPct = baseAnnualMt > 0 ? ((baseAnnualMt - annualMt) / baseAnnualMt) * 100 : 0;
+
+      var annualDeaths = avgMort * 10;
+      var vreShare = norm.solar + norm.wind;
+      var storageRatio = (vreShare / 100) * 0.18;
+
+      var outCo2 = document.getElementById('out-co2');
+      var outIntensity = document.getElementById('out-intensity');
+      var outSaved = document.getElementById('out-saved');
+      var outSavedMt = document.getElementById('out-saved-mt');
+      var outDeaths = document.getElementById('out-deaths');
+      var outStorage = document.getElementById('out-storage');
+      var balNote = document.getElementById('sim-balance-note');
+
+      if (outCo2) outCo2.textContent = annualMt.toFixed(2).replace('.', ',') + ' Mt';
+      if (outIntensity) outIntensity.textContent = Math.round(avgCo2) + ' g CO₂ eq/kWh promedio';
+      if (outSaved) {
+        var prefix = savedPct > 0 ? '−' : '';
+        outSaved.textContent = prefix + Math.abs(savedPct).toFixed(0) + ' %';
+      }
+      if (outSavedMt) outSavedMt.textContent = savedMt.toFixed(2).replace('.', ',') + ' Mt CO₂ evitadas/año';
+      if (outDeaths) outDeaths.textContent = annualDeaths.toFixed(1).replace('.', ',');
+      if (outStorage) outStorage.textContent = storageRatio.toFixed(2).replace('.', ',') + ' GW';
+      if (balNote) {
+        balNote.textContent = 'Mezcla normalizada: 100 % · Participación variable (Solar + Eólica): ' + vreShare.toFixed(1).replace('.', ',') + ' %';
+      }
+    }
+
+    /* ------------------------------------------------------------
+       INITIALIZATION & REVEAL OBSERVER
+    ------------------------------------------------------------ */
+    document.addEventListener('DOMContentLoaded', function () {
+      setWorldProjection('olade');
+      selectTreaty(0);
+      selectCountryCase('py');
+      filterCountries();
+      setLcaMetric('co2');
+      updateSimOutputs();
+
+      if ('IntersectionObserver' in window) {
+        var sections = document.querySelectorAll('.reveal-section');
+        sections.forEach(function (sec) {
+          sec.classList.add('is-pending');
+        });
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('is-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

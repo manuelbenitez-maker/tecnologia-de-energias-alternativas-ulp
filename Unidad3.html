@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Unidad III: Aprovechamiento de las energías alternativas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #d99000;
+      --error-bg: #fdeceb;
+      --focus: #1f4e5f;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Soft semantic tints derived via color-mix */
+      --tint-wind: color-mix(in srgb, var(--data-1) 12%, var(--surface-container-low));
+      --tint-solar: color-mix(in srgb, var(--data-2) 14%, var(--surface-container-low));
+      --tint-bio: color-mix(in srgb, var(--data-3) 12%, var(--surface-container-low));
+      --tint-geo: color-mix(in srgb, var(--data-4) 12%, var(--surface-container-low));
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      max-width: 22ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-bottom: var(--space-sm);
+    }
+    .sub-title {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 62ch;
+    }
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .muted-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.05em;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip.pine {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip.slate {
+      background: var(--tint-wind);
+      color: var(--secondary);
+    }
+    .tag-chip.brick {
+      background: var(--tint-geo);
+      color: var(--data-4);
+    }
+
+    /* Navigation index strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 1.4rem + 1.2vw, 2.5rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--secondary);
+      line-height: 1.05;
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Asymmetric split layout & container query wrapper */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout.reverse {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.05fr);
+    }
+
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 560px) {
+      .card-inner.two-col {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .card-inner.three-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @container (max-width: 559px) {
+      .card-inner.two-col,
+      .card-inner.three-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Adaptive card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn.gold-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Form Controls (always-visible label above input, bottom-aligned rows) */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+    }
+    input[type="number"]:focus {
+      border-color: var(--outline);
+    }
+
+    /* Readout strip inside interactive modules */
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+    .readout-item {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .readout-k {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .readout-v {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.45rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: 0.15rem;
+    }
+
+    /* SVG stage containers */
+    .diagram-stage {
+      width: 100%;
+      min-height: 240px;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .diagram-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Equation strip */
+    .formula-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-md) 0;
+    }
+    .formula-math {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .formula-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Editorial list items */
+    .spec-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .spec-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .spec-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: left;
+    }
+    .dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+      vertical-align: top;
+    }
+    .dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .dossier-table tbody tr:hover {
+      background: var(--background);
+    }
+    .dossier-table .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Quiz / Diagnostic section */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      height: auto;
+      min-height: 48px;
+      line-height: 1.35;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--outline);
+      background: var(--surface-container);
+      display: none;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+    .quiz-feedback.correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.incorrect {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Wind rotor animation */
+    @keyframes spinRotor {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .rotor-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinRotor var(--rotor-period, 4s) linear infinite;
+    }
+    .rotor-group.paused {
+      animation-play-state: paused;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-layout,
+      .split-layout.reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .slider-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-grid">
+
+    <!-- MASTHEAD / HERO -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Unidad III</span>
+          <span class="dossier-meta">Tecnología de Energía Alternativa</span>
+        </div>
+        <span class="dossier-meta">Capacidad: Distingue los tipos de energía alternativas</span>
+      </div>
+
+      <h1 class="title">Aprovechamiento de las energías alternativas</h1>
+      <p class="standfirst">
+        Cómo se captan, transforman y distinguen las fuentes renovables —solar, eólica, geotérmica y bioenergía— según su principio físico, régimen operativo y escala de aplicación.
+      </p>
+
+      <nav class="toc-nav" aria-label="Índice de la Unidad III">
+        <a class="toc-link" href="#fundamentos"><span class="toc-code">00</span> Marco de conversión</a>
+        <a class="toc-link" href="#solar"><span class="toc-code">01</span> Energía solar</a>
+        <a class="toc-link" href="#eolica"><span class="toc-code">02</span> Energía eólica</a>
+        <a class="toc-link" href="#geotermica"><span class="toc-code">03</span> Energía geotérmica</a>
+        <a class="toc-link" href="#bioenergia"><span class="toc-code">04</span> Bioenergía</a>
+        <a class="toc-link" href="#comparativa"><span class="toc-code">05</span> Matriz comparativa</a>
+        <a class="toc-link" href="#evaluacion"><span class="toc-code">06</span> Verificación de capacidad</a>
+      </nav>
+    </header>
+
+    <!-- CONTEXTO CUANTITATIVO -->
+    <section aria-label="Panorama de la transición energética">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Electricidad limpia global (2025)</span>
+          <div class="kpi-value">33,8%</div>
+          <p class="kpi-note">Las fuentes renovables superaron un tercio de la generación eléctrica mundial, rebasando al carbón por primera vez.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Cobertura de nueva demanda</span>
+          <div class="kpi-value">75%</div>
+          <p class="kpi-note">La energía solar cubrió tres cuartas partes del aumento neto de la demanda eléctrica mundial en 2025.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Competitividad en costos (IRENA)</span>
+          <div class="kpi-value">91%</div>
+          <p class="kpi-note">Nueve de cada diez nuevos proyectos renovables a escala comercial resultan más baratos que la alternativa fósil.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Matriz eléctrica regional (ALC)</span>
+          <div class="kpi-value">~70%</div>
+          <p class="kpi-note">Participación renovable en América Latina y el Caribe, aunque enfrenta vertimientos por USD 8.413 millones por falta de transmisión.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 00: FUNDAMENTOS DE CONVERSIÓN -->
+    <section id="fundamentos" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">00</span>
+          <span class="dossier-meta">Principios de ingeniería energética</span>
+        </div>
+        <span class="dossier-meta">De energía primaria a energía útil</span>
+      </div>
+
+      <h2 class="section-title">Tres etapas separan el recurso natural de la energía útil</h2>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            Distinguir las energías alternativas exige observar el sistema completo, no solo el recurso de origen. La <strong>energía primaria</strong> —radiación solar, viento, calor geotérmico o materia orgánica— rara vez se consume tal como existe en la naturaleza. Debe atravesar transformaciones técnicas hacia una <strong>energía secundaria</strong> o vector (electricidad, vapor, biogás, biocombustible) hasta entregar la <strong>energía útil</strong> demandada.
+          </p>
+          <p class="prose">
+            Por el Primer Principio de la termodinámica, en cada etapa de conversión parte de la energía se disipa en calor residual (<span class="formula-math">&Phi;<sub>D</sub></span>), lo que fija el rendimiento global del sistema. Mientras las centrales térmicas convencionales encadenan energía química &rarr; térmica &rarr; mecánica &rarr; eléctrica con topes cercanos al 40–59%, tecnologías como la fotovoltaica saltan directamente de fotones a electrones.
+          </p>
+
+          <aside class="aside-box" style="margin-top: var(--space-lg);">
+            <span class="tag-chip slate">Cambio de régimen</span>
+            <p class="prose" style="margin-top: var(--space-sm); font-size: 0.95rem;">
+              El modelo del siglo XX fue <strong>intensivo en combustible</strong> (extracción y quema continua de hidrocarburos). El del siglo XXI es <strong>intensivo en materiales</strong>: extracción de minerales críticos para construir infraestructura estática de captación y almacenamiento (la IEA proyecta multiplicar por 3&times; la potencia renovable y por 6&times; el almacenamiento al 2030).
+            </p>
+          </aside>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta" style="margin-bottom: var(--space-sm);">Arquitectura general de aprovechamiento</div>
+          <div class="diagram-stage" style="min-height: 260px;">
+            <svg viewBox="0 0 640 260" role="img" aria-label="Diagrama de las tres etapas de aprovechamiento energético: Captación, Conversión y Adecuación a red">
+              <!-- Flechas de flujo -->
+              <line x1="185" y1="125" x2="222" y2="125" stroke="var(--outline)" stroke-width="2" />
+              <polygon points="222,120 232,125 222,130" fill="var(--outline)" />
+              <line x1="415" y1="125" x2="452" y2="125" stroke="var(--outline)" stroke-width="2" />
+              <polygon points="452,120 462,125 452,130" fill="var(--outline)" />
+
+              <!-- Etapa 1 -->
+              <rect x="15" y="35" width="170" height="180" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+              <rect x="15" y="35" width="170" height="34" rx="4" fill="var(--data-1)" />
+              <text x="100" y="57" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">01 · CAPTACIÓN</text>
+              <text x="30" y="92" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Interfaz física natural</text>
+              <text x="30" y="116" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Paneles y colectores</text>
+              <text x="30" y="136" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Rotor y palas eólicas</text>
+              <text x="30" y="156" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Pozos geotérmicos</text>
+              <text x="30" y="176" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Digestores y hornos</text>
+
+              <!-- Etapa 2 -->
+              <rect x="235" y="35" width="180" height="180" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2" />
+              <rect x="235" y="35" width="180" height="34" rx="4" fill="var(--primary-container)" />
+              <text x="325" y="57" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="700">02 · CONVERSIÓN</text>
+              <text x="250" y="92" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Principio físico/químico</text>
+              <text x="250" y="116" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Fotones &rarr; electrones</text>
+              <text x="250" y="136" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Cinética &rarr; rotación</text>
+              <text x="250" y="156" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Entalpía &rarr; vapor/ciclo</text>
+              <text x="250" y="176" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Biomasa &rarr; gas/alcohol</text>
+              <text x="325" y="203" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">Pérdida térmica (&Phi;D)</text>
+
+              <!-- Etapa 3 -->
+              <rect x="465" y="35" width="160" height="180" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2" />
+              <rect x="465" y="35" width="160" height="34" rx="4" fill="var(--data-3)" />
+              <text x="545" y="57" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">03 · ADECUACIÓN</text>
+              <text x="480" y="92" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Entrega y estabilidad</text>
+              <text x="480" y="116" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Inversores CC/CA</text>
+              <text x="480" y="136" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Transformadores</text>
+              <text x="480" y="156" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Baterías (BESS)</text>
+              <text x="480" y="176" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">• Redes térmicas/gas</text>
+            </svg>
+          </div>
+          <p class="muted-caption">
+            Cada fuente alternativa exige un dispositivo captador específico y define si la adecuación requiere inversor eléctrico, intercambiador térmico o almacenamiento químico.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 01: ENERGÍA SOLAR -->
+    <section id="solar" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Energía Solar</span>
+        </div>
+        <span class="tag-chip">Radiación electromagnética · 1.353 W/m² extraatmosférica</span>
+      </div>
+
+      <h2 class="section-title">Un mismo espectro solar alimenta tres vías tecnológicas distintas</h2>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            El Sol irradia una constante solar de <strong>1,353 kW/m²</strong> fuera de la atmósfera (7% ultravioleta, 47% visible y 46% infrarroja). Al atravesar la atmósfera, el ozono, el vapor de agua, el dióxido de carbono y las partículas en suspensión atenúan el flujo hasta un máximo superficial cercano a <strong>1 kW/m²</strong>, repartido en radiación <em>directa</em> y <em>difusa</em>. Cada año la Tierra recibe unas 4.000 veces más energía solar de la que consume la humanidad.
+          </p>
+          <p class="prose">
+            Su aprovechamiento se distingue en tres vías operativas: la <strong>arquitectura solar pasiva</strong> (orientación, masa térmica e invernaderos sin equipos activos), la <strong>solar térmica</strong> (colectores planos para agua caliente sanitaria o concentración solar CSP por encima de 500 °C) y la <strong>solar fotovoltaica</strong>, basada en el efecto fotoeléctrico en celdas semiconductoras de silicio.
+          </p>
+
+          <ul class="spec-list">
+            <li>
+              <span class="index-num">PASIVA</span>
+              <span><strong>Sin conversión electromecánica:</strong> aprovechamiento directo por orientación geográfica (Norte verdadero en hemisferio Sur; Sur en hemisferio Norte), muros acumuladores y ventilación nocturna.</span>
+            </li>
+            <li>
+              <span class="index-num">TÉRMICA</span>
+              <span><strong>Baja y alta temperatura:</strong> colectores planos por efecto invernadero para ACS y secado agrícola (&lt; 90 °C), o torres solares con sales/sodio fundido (&gt; 500 °C) para mover turbinas de vapor.</span>
+            </li>
+            <li>
+              <span class="index-num">FV</span>
+              <span><strong>Efecto fotoeléctrico directo:</strong> fotones liberan electrones en unión P-N generando corriente continua (CC). Vida útil &gt; 25–30 años, mantenimiento mínimo y alta modularidad.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- MÓDULO INTERACTIVO 01: SOLAR -->
+        <div class="figure-card card-wrapper">
+          <div class="dossier-meta" style="margin-bottom: var(--space-sm);">Laboratorio 01 · Selector de vía solar y estimador de captación</div>
+
+          <div class="btn-row" role="group" aria-label="Seleccionar vía de aprovechamiento solar">
+            <button type="button" class="btn gold-active" id="btn-solar-fv" onclick="setSolarMode('fv')">
+              <i data-lucide="cpu" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Fotovoltaica (FV)
+            </button>
+            <button type="button" class="btn" id="btn-solar-termica" onclick="setSolarMode('termica')">
+              <i data-lucide="flame" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Térmica / CSP
+            </button>
+            <button type="button" class="btn" id="btn-solar-pasiva" onclick="setSolarMode('pasiva')">
+              <i data-lucide="home" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Solar Pasiva
+            </button>
+          </div>
+
+          <div class="diagram-stage" style="margin-top: var(--space-md); min-height: 220px;" id="solar-diagram-stage">
+            <!-- Renderizado dinámico por JS -->
+          </div>
+
+          <div id="solar-mode-desc" class="aside-box" style="margin-top: var(--space-md);">
+            <!-- Texto técnico dinámico -->
+          </div>
+
+          <div class="control-grid" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="solar-area-num">
+                <span>Superficie captadora (m²)</span>
+                <span id="solar-area-badge">20 m²</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="solar-area-slider" min="2" max="200" step="2" value="20" oninput="syncSolarAreaFromSlider(this.value)">
+                <input type="number" id="solar-area-num" min="2" max="200" step="2" value="20" oninput="syncSolarAreaFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="solar-hsp-num">
+                <span>Horas de sol pico (kWh/m²·día)</span>
+                <span id="solar-hsp-badge">5,2 h</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="solar-hsp-slider" min="2" max="7.5" step="0.1" value="5.2" oninput="syncSolarHspFromSlider(this.value)">
+                <input type="number" id="solar-hsp-num" min="2" max="7.5" step="0.1" value="5.2" oninput="syncSolarHspFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="readout-strip">
+            <div class="readout-item">
+              <div class="readout-k">Energía incidente</div>
+              <div class="readout-v" id="solar-out-incident">104,0 kWh/d</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-k">Electricidad FV (~20%)</div>
+              <div class="readout-v" id="solar-out-fv" style="color: var(--secondary);">20,8 kWh/d</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-k">Calor ACS (~60%)</div>
+              <div class="readout-v" id="solar-out-th" style="color: var(--tertiary);">62,4 kWh/d</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: ENERGÍA EÓLICA -->
+    <section id="eolica" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Energía Eólica</span>
+        </div>
+        <span class="tag-chip slate">Cinética atmosférica · Límite de Betz 59,3%</span>
+      </div>
+
+      <h2 class="section-title">La potencia del viento crece al cubo de su velocidad, pero no puede extraerse toda</h2>
+
+      <div class="split-layout reverse">
+        <!-- MÓDULO INTERACTIVO 02: EÓLICA -->
+        <div class="figure-card card-wrapper">
+          <div class="dossier-meta" style="margin-bottom: var(--space-sm);">Laboratorio 02 · Curva cúbica P &prop; v³ y Límite de Betz</div>
+
+          <div class="control-grid">
+            <div class="field-group">
+              <label class="field-label" for="wind-speed-num">
+                <span>Velocidad del viento (m/s)</span>
+                <span id="wind-regime-label">Operación nominal</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="wind-speed-slider" min="1" max="28" step="0.5" value="9" oninput="syncWindSpeedFromSlider(this.value)">
+                <input type="number" id="wind-speed-num" min="1" max="28" step="0.5" value="9" oninput="syncWindSpeedFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="wind-diam-num">
+                <span>Diámetro del rotor (m)</span>
+                <span id="wind-scale-label">Aerogenerador medio</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="wind-diam-slider" min="4" max="120" step="2" value="40" oninput="syncWindDiamFromSlider(this.value)">
+                <input type="number" id="wind-diam-num" min="4" max="120" step="2" value="40" oninput="syncWindDiamFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="card-inner two-col" style="margin-top: var(--space-md);">
+            <div class="diagram-stage" style="min-height: 230px;">
+              <svg viewBox="0 0 220 230" role="img" aria-label="Esquema animado de aerogenerador de tres aspas con góndola y torre">
+                <!-- Suelo -->
+                <line x1="20" y1="210" x2="200" y2="210" stroke="var(--outline)" stroke-width="2" />
+                <!-- Líneas de viento -->
+                <g id="wind-flow-lines" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.75">
+                  <line x1="15" y1="55" x2="55" y2="55" />
+                  <line x1="10" y1="88" x2="50" y2="88" />
+                  <line x1="20" y1="120" x2="60" y2="120" />
+                </g>
+                <!-- Torre -->
+                <polygon points="105,210 115,210 112,92 108,92" fill="var(--on-surface-variant)" />
+                <!-- Góndola -->
+                <rect x="98" y="84" width="28" height="14" rx="3" fill="var(--on-surface)" />
+                <!-- Rotor giratorio -->
+                <g id="wind-rotor-anim" class="rotor-group">
+                  <circle cx="110" cy="91" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                  <!-- 3 palas -->
+                  <path d="M110,85 L107,25 L113,25 Z" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1" />
+                  <path d="M115,94 L167,121 L164,126 Z" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1" />
+                  <path d="M105,94 L56,126 L53,121 Z" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1" />
+                </g>
+                <!-- Etiqueta de estado -->
+                <rect x="30" y="182" width="160" height="22" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                <text id="wind-svg-status" x="110" y="197" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">GIRO ACTIVO · 9,0 m/s</text>
+              </svg>
+            </div>
+
+            <div class="diagram-stage" style="min-height: 230px;" id="wind-curve-stage">
+              <!-- Gráfico SVG de curva cúbica actualizado por JS -->
+            </div>
+          </div>
+
+          <div class="readout-strip">
+            <div class="readout-item">
+              <div class="readout-k">Potencia teórica viento</div>
+              <div class="readout-v" id="wind-out-pt">572 kW</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-k">Límite Betz (59,3%)</div>
+              <div class="readout-v" id="wind-out-betz" style="color: var(--tertiary);">339 kW</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-k">Eléctrica neta (Cp 0,42)</div>
+              <div class="readout-v" id="wind-out-elec" style="color: var(--secondary);">240 kW</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="prose">
+            El viento es una manifestación indirecta de la energía solar: el calentamiento desigual de la superficie terrestre genera gradientes de temperatura y presión que ponen en movimiento las masas de aire. Una máquina eólica transforma esa energía cinética en trabajo mecánico (<strong>aeromotor</strong>, como en el bombeo rural de agua) o en electricidad (<strong>aerogenerador</strong>).
+          </p>
+
+          <div class="formula-box">
+            <div>
+              <div class="formula-math">P<sub>t</sub> = 0,625 &middot; S &middot; v<sup>3</sup> &nbsp;(W)</div>
+              <div class="formula-desc">Con densidad del aire &rho; = 1,25 kg/m³ y área barrida S = &pi;R²</div>
+            </div>
+            <span class="tag-chip slate">Betz máx = 59,3%</span>
+          </div>
+
+          <p class="prose">
+            Como demostró Albert Betz, ninguna turbina puede capturar el 100% de la energía cinética del flujo porque el aire quedaría completamente detenido detrás del rotor; el límite físico máximo de extracción es <strong>59,3%</strong> (16/27). En la práctica, tras pérdidas aerodinámicas, multiplicador mecánico (rendimiento 95–99%) y generador eléctrico, el aprovechamiento neto ronda el 38–45%.
+          </p>
+
+          <ul class="spec-list">
+            <li>
+              <span class="index-num">RANGO</span>
+              <span><strong>Ventana de operación (4 a 25 m/s):</strong> debajo de ~4 m/s no vence la inercia; por encima de ~25 m/s las palas se colocan en <strong>posición de bandera</strong> para frenar y proteger el rotor.</span>
+            </li>
+            <li>
+              <span class="index-num">ESCALA</span>
+              <span><strong>Micro, Onshore y Offshore:</strong> desde microaerogeneradores aislados (1,5–3 kW) hasta parques terrestres y marinos con máquinas de 3.000 a 7.000 kW (3–7 MW).</span>
+            </li>
+            <li>
+              <span class="index-num">RETO</span>
+              <span><strong>Recurso estocástico:</strong> exige respaldo en red, almacenamiento por baterías (BESS) o bombeo hidráulico de agua hacia cotas elevadas.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: ENERGÍA GEOTÉRMICA -->
+    <section id="geotermica" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Energía Geotérmica</span>
+        </div>
+        <span class="tag-chip brick">Calor del subsuelo · Disponibilidad ~95%</span>
+      </div>
+
+      <h2 class="section-title">Energía de base continua que se distingue por la entalpía del yacimiento</h2>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            A diferencia de la solar y la eólica, la energía geotérmica proviene del calor interno de la Tierra (desintegración radiactiva en núcleo y manto, con un flujo de ~100 &times; 10¹⁵ W hacia la corteza y un gradiente medio de <strong>17–30 °C/km</strong>). Al no depender de condiciones meteorológicas, ofrece una disponibilidad media del <strong>95%</strong>, operando como fuente firme de carga base.
+          </p>
+          <p class="prose">
+            La tecnología aplicable queda determinada por el nivel de temperatura (entalpía) y la fase del fluido (líquido o vapor) en el reservorio permeable. En todos los casos modernos resulta esencial un <strong>pozo de reinyección</strong> para devolver el fluido enfriado al acuífero, sostener la presión del yacimiento y mitigar riesgos de subsidencia o sismicidad inducida.
+          </p>
+
+          <ul class="spec-list">
+            <li>
+              <span class="index-num">&lt; 100 °C</span>
+              <span><strong>Baja entalpía (uso térmico directo):</strong> calefacción urbana, invernaderos, acuicultura y bombas de calor acopladas al suelo (&gt; 2 m). Islandia abastece al 80% de su población con este recurso.</span>
+            </li>
+            <li>
+              <span class="index-num">100–150 °C</span>
+              <span><strong>Ciclo binario (entalpía media):</strong> el agua geotérmica no toca la turbina; cede su calor a un fluido orgánico secundario (isobutano o amoníaco) en circuito cerrado con reinyección del 100%.</span>
+            </li>
+            <li>
+              <span class="index-num">&gt; 150 °C</span>
+              <span><strong>Alta entalpía (Flash y Vapor seco):</strong> expansión súbita (<em>flash</em>) para mezcla salmuera-vapor, o turbina directa en raros campos de vapor seco (Larderello, The Geysers, Matsukawa).</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- MÓDULO INTERACTIVO 03: GEOTÉRMICA -->
+        <div class="figure-card card-wrapper">
+          <div class="dossier-meta" style="margin-bottom: var(--space-sm);">Laboratorio 03 · Selector de yacimiento por entalpía</div>
+
+          <div class="btn-row" role="group" aria-label="Casos tipo de yacimientos geotérmicos">
+            <button type="button" class="btn" id="geo-preset-direct" onclick="applyGeoPreset(75, 40)">Uso directo (75 °C)</button>
+            <button type="button" class="btn" id="geo-preset-binary" onclick="applyGeoPreset(130, 65)">Ciclo binario (130 °C)</button>
+            <button type="button" class="btn is-active" id="geo-preset-flash" onclick="applyGeoPreset(210, 90)">Planta Flash (210 °C)</button>
+            <button type="button" class="btn" id="geo-preset-dry" onclick="applyGeoPreset(265, 110)">Vapor seco (265 °C)</button>
+          </div>
+
+          <div class="control-grid" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="geo-temp-num">
+                <span>Temperatura del reservorio (°C)</span>
+                <span id="geo-enthalpy-tag">Alta entalpía</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="geo-temp-slider" min="45" max="300" step="5" value="210" oninput="syncGeoTempFromSlider(this.value)">
+                <input type="number" id="geo-temp-num" min="45" max="300" step="5" value="210" oninput="syncGeoTempFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="geo-flow-num">
+                <span>Caudal másico (kg/s)</span>
+                <span id="geo-flow-badge">90 kg/s</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="geo-flow-slider" min="15" max="160" step="5" value="90" oninput="syncGeoFlowFromSlider(this.value)">
+                <input type="number" id="geo-flow-num" min="15" max="160" step="5" value="90" oninput="syncGeoFlowFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-stage" style="margin-top: var(--space-md); min-height: 220px;" id="geo-diagram-stage">
+            <!-- SVG dinámico de arquitectura geotérmica -->
+          </div>
+
+          <div class="readout-strip">
+            <div class="readout-item">
+              <div class="readout-k">Tecnología óptima</div>
+              <div class="readout-v" id="geo-out-tech" style="font-size: 1.15rem; color: var(--data-4);">Expansión Flash</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-k">Potencia útil estimada</div>
+              <div class="readout-v" id="geo-out-power">11,4 MWe</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-k">Reinyección acuífero</div>
+              <div class="readout-v" id="geo-out-reinj" style="color: var(--positive);">Salmuera &rarr; pozo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: BIOENERGÍA: BIOMASA Y BIOCOMBUSTIBLES -->
+    <section id="bioenergia" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Bioenergía · Biomasa y Biocombustibles</span>
+        </div>
+        <span class="tag-chip pine">Energía química orgánica · Almacenable</span>
+      </div>
+
+      <h2 class="section-title">La humedad y la composición química definen qué ruta transforma la biomasa</h2>
+
+      <div class="split-layout reverse">
+        <!-- MÓDULO INTERACTIVO 04: BIOENERGÍA -->
+        <div class="figure-card card-wrapper">
+          <div class="dossier-meta" style="margin-bottom: var(--space-sm);">Laboratorio 04 · Clasificador de rutas de conversión bioenergética</div>
+
+          <div class="field-group">
+            <span class="field-label">Selecciona una materia prima orgánica real:</span>
+            <div class="btn-row" role="group" aria-label="Seleccionar sustrato de biomasa">
+              <button type="button" class="btn is-active" id="bio-btn-seco" onclick="setBioRoute('seco')">Bagazo / Madera seca</button>
+              <button type="button" class="btn" id="bio-btn-pirolisis" onclick="setBioRoute('pirolisis')">Astillas (Pirólisis)</button>
+              <button type="button" class="btn" id="bio-btn-humedo" onclick="setBioRoute('humedo')">Estiércol / RSU húmedo</button>
+              <button type="button" class="btn" id="bio-btn-azucar" onclick="setBioRoute('azucar')">Caña / Almidón</button>
+              <button type="button" class="btn" id="bio-btn-aceite" onclick="setBioRoute('aceite')">Aceites vegetales</button>
+            </div>
+          </div>
+
+          <div class="diagram-stage" style="margin-top: var(--space-md); min-height: 235px;" id="bio-diagram-stage">
+            <!-- Diagrama SVG interactivo de flujo bioenergético -->
+          </div>
+
+          <div id="bio-detail-box" class="aside-box" style="margin-top: var(--space-md);">
+            <!-- Detalle técnico actualizado por JS -->
+          </div>
+        </div>
+
+        <div>
+          <p class="prose">
+            La bioenergía aprovecha la energía química almacenada mediante fotosíntesis en materia orgánica vegetal o animal (<strong>biomasa</strong>). Su emisión de CO₂ durante el aprovechamiento energético equivale al carbono previamente capturado de la atmósfera durante su crecimiento, y presenta menor contenido de azufre y cenizas que los combustibles fósiles tradicionales.
+          </p>
+          <p class="prose">
+            Sin embargo, la biomasa cruda posee baja densidad energética y física (<strong>1 kg de gasolina &asymp; 10.500 kcal</strong> frente a <strong>1 kg de biomasa &asymp; 3.500 kcal</strong>, una relación de 1 a 3) y a menudo alta humedad. Por ello requiere acondicionamiento físico (secado, peletizado) o transformación química y biológica hacia <strong>biocombustibles</strong> densos:
+          </p>
+
+          <ul class="spec-list">
+            <li>
+              <span class="index-num">TERMO</span>
+              <span><strong>Procesos termoquímicos (biomasa seca lignocelulósica):</strong> <em>combustión directa</em> (calor/cogeneración con exceso de O₂), <em>gasificación</em> (O₂ limitado &rarr; syngas) y <em>pirólisis</em> (sin O₂ &rarr; ~225 kg/t de bioaceite y ~75 kg/t de biocarbón).</span>
+            </li>
+            <li>
+              <span class="index-num">BIO</span>
+              <span><strong>Procesos bioquímicos (biomasa húmeda o fermentable):</strong> <em>digestión anaerobia</em> en digestores hindúes o chinos (&rarr; biogás con 50–70% de metano CH₄ y fertilizante) y <em>fermentación alcohólica</em> (&rarr; <strong>bioetanol</strong> para mezcla o sustitución de nafta).</span>
+            </li>
+            <li>
+              <span class="index-num">QUÍM</span>
+              <span><strong>Transesterificación (aceites vegetales vírgenes o usados):</strong> reacción química con lípidos de colza, soja, girasol o palma para obtener <strong>biodiésel</strong> compatible con motores diésel.</span>
+            </li>
+          </ul>
+
+          <aside class="aside-box" style="margin-top: var(--space-md);">
+            <span class="tag-chip pine">Criterio de sostenibilidad</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.94rem;">
+              El aprovechamiento energético debe priorizar <strong>biomasa residual</strong> (residuos agrícolas, forestales, agroindustriales y urbanos) antes que cultivos energéticos dedicados, evitando competir con la seguridad alimentaria y la deforestación (criterio FAO).
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: MATRIZ COMPARATIVA -->
+    <section id="comparativa" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">Síntesis comparativa</span>
+        </div>
+        <span class="dossier-meta">Criterios de selección en ingeniería</span>
+      </div>
+
+      <h2 class="section-title">Matriz para distinguir las tecnologías alternativas según la aplicación</h2>
+      <p class="prose" style="margin-bottom: var(--space-md);">
+        Filtra las filas según la necesidad energética del proyecto para contrastar recurso primario, mecanismo de conversión, disponibilidad operativa y restricción dominante.
+      </p>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Filtrar tabla comparativa por tipo de uso">
+        <button type="button" class="btn is-active" id="filter-all" onclick="filterMatrix('all')">Todas las tecnologías (6)</button>
+        <button type="button" class="btn" id="filter-firme" onclick="filterMatrix('firme')">Suministro firme / gestionable</button>
+        <button type="button" class="btn" id="filter-termico" onclick="filterMatrix('termico')">Uso térmico / industrial</button>
+        <button type="button" class="btn" id="filter-rural" onclick="filterMatrix('rural')">Escala autónoma / rural</button>
+        <button type="button" class="btn" id="filter-transporte" onclick="filterMatrix('transporte')">Transporte / combustibles</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="dossier-table" aria-label="Comparativa técnica de energías alternativas">
+          <thead>
+            <tr>
+              <th>Energía y vía</th>
+              <th>Recurso primario</th>
+              <th>Principio de conversión</th>
+              <th>Producto útil</th>
+              <th>Disponibilidad</th>
+              <th>Limitación crítica</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+            <!-- Generado dinámicamente por JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: VERIFICACIÓN DE CAPACIDAD -->
+    <section id="evaluacion" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">Verificación de capacidad</span>
+        </div>
+        <span class="dossier-pill">Distingue las energías alternativas</span>
+      </div>
+
+      <h2 class="section-title">Diagnóstico aplicado: asigna la alternativa adecuada a cada escenario</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        Analiza cada situación real y distingue qué tecnología alternativa responde con mayor rigor técnico al recurso disponible, la humedad o temperatura del medio y la demanda final. Tu progreso se guarda automáticamente en esta sesión.
+      </p>
+
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="dossier-meta" id="quiz-progress-label">Progreso: 0 de 6 escenarios completados</div>
+            <div class="progress-track" style="width: min(320px, 70vw); margin-top: var(--space-xs);">
+              <div class="progress-fill" id="quiz-progress-bar"></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <div class="readout-item" style="padding: var(--space-xs) var(--space-md);">
+              <span class="readout-k">Aciertos: </span>
+              <strong class="num-col" id="quiz-score-val">0 / 6</strong>
+            </div>
+            <button type="button" class="btn" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Reiniciar diagnóstico</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-lg);">
+          <!-- Escenarios generados por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE FUENTES -->
+    <footer class="aside-box" style="margin-top: var(--space-lg);">
+      <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Fuentes técnicas y documentales consultadas</div>
+      <p class="muted-caption" style="line-height: 1.55;">
+        Material elaborado en español a partir de: <em>Monografía Tecnología de Energía Alternativa</em> (Carrera de Ingeniería Mecánica, Unidades I–V); <em>El libro de las energías renovables</em>; <em>Tecnologías de generación de energía eléctrica</em>; <em>Manual de Educación Energética — Energías Renovables</em> (Gobierno de Santa Fe); <em>Global Electricity Review 2026</em> (Ember Energy); informe <em>Renewable Power Generation Costs in 2024</em> (IRENA); <em>Geopolítica de la transición energética</em> (IRENA); <em>Boletín Marzo 2026</em> (OLACDE); y prospectivas IEA STEPS / NZE sobre almacenamiento y transición energética.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // ESTADO GLOBAL Y PERSISTENCIA
+    // =========================================================
+    const appState = {
+      solarMode: 'fv',
+      solarArea: 20,
+      solarHsp: 5.2,
+      windSpeed: 9.0,
+      windDiam: 40,
+      geoTemp: 210,
+      geoFlow: 90,
+      bioRoute: 'seco',
+      matrixFilter: 'all',
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignorar error de guardado en entornos sin host
+        }
+      }
+    }
+
+    // =========================================================
+    // DATOS ESTRUCTURADOS (USO DE BACKTICKS SEGURO)
+    // =========================================================
+    const solarModes = {
+      fv: {
+        title: `Conversión Fotovoltaica (Efecto Fotoeléctrico)`,
+        badge: `Electricidad directa (CC &rarr; CA)`,
+        desc: `Los fotones incidentes con energía superior a la banda prohibida del silicio liberan electrones en la unión semiconductora P-N, generando corriente continua sin partes móviles. Un inversor la adecua a corriente alterna para autoconsumo o inyección a red.`,
+        svg: `<svg viewBox="0 0 440 200" role="img" aria-label="Esquema fotovoltaico: fotones incidiendo en celda de silicio P-N hacia inversor CC a CA">
+          <circle cx="52" cy="45" r="20" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="75" y1="62" x2="128" y2="96" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 3" />
+          <polygon points="124,99 133,99 129,91" fill="var(--data-2)" />
+          <text x="52" y="82" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">FOTONES</text>
+          <g transform="translate(135, 78) rotate(-14)">
+            <rect x="0" y="0" width="95" height="58" rx="4" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="0" y1="29" x2="95" y2="29" stroke="var(--surface-container-low)" stroke-width="1" stroke-dasharray="3 2" />
+            <text x="47" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary)">SILICIO N (-)</text>
+            <text x="47" y="47" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary)">SILICIO P (+)</text>
+          </g>
+          <line x1="230" y1="115" x2="275" y2="115" stroke="var(--outline)" stroke-width="2" />
+          <polygon points="273,110 282,115 273,120" fill="var(--outline)" />
+          <rect x="284" y="88" width="66" height="54" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="317" y="111" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">INVERSOR</text>
+          <text x="317" y="128" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">CC &rarr; CA</text>
+          <line x1="350" y1="115" x2="380" y2="115" stroke="var(--outline)" stroke-width="2" />
+          <rect x="382" y="93" width="44" height="44" rx="4" fill="var(--data-3)" />
+          <text x="404" y="119" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-primary)">RED</text>
+        </svg>`
+      },
+      termica: {
+        title: `Conversión Solar Térmica (Baja T° y Torre CSP)`,
+        badge: `Calor de fluido / Vapor a turbina`,
+        desc: `Capta el espectro térmico solar en un absorbedor: a baja temperatura (< 90 °C) calienta agua sanitaria (ACS) bajo cubierta transparente por efecto invernadero; a alta temperatura (> 500 °C) un campo de helióstatos concentra la luz sobre una torre con sales o sodio fundido para almacenar calor y mover una turbina de vapor.`,
+        svg: `<svg viewBox="0 0 440 200" role="img" aria-label="Esquema solar térmico: helióstatos o colector concentrando calor hacia acumulador térmico y turbina">
+          <circle cx="48" cy="40" r="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <polygon points="65,155 110,145 115,153 70,163" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="90" y1="149" x2="178" y2="64" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 3" />
+          <rect x="175" y="45" width="22" height="120" fill="var(--on-surface-variant)" />
+          <rect x="168" y="38" width="36" height="26" rx="3" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="186" y="55" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-primary)">&gt;500°C</text>
+          <path d="M204,51 L248,51 L248,108" fill="none" stroke="var(--data-4)" stroke-width="2" />
+          <rect x="225" y="108" width="76" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="263" y="131" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">ALMACÉN</text>
+          <text x="263" y="146" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--tertiary)">Sales / Agua</text>
+          <line x1="301" y1="134" x2="338" y2="134" stroke="var(--outline)" stroke-width="2" />
+          <rect x="338" y="108" width="84" height="52" rx="4" fill="var(--data-1)" />
+          <text x="380" y="131" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-primary)">INTERCAMB.</text>
+          <text x="380" y="146" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-primary)">ACS / Turbina</text>
+        </svg>`
+      },
+      pasiva: {
+        title: `Arquitectura Solar Pasiva (Bioclimática)`,
+        badge: `Calefacción y refrigeración natural`,
+        desc: `La edificación actúa como colector, acumulador y distribuidor térmico sin motores ni electrónica: aberturas orientadas al sol (Norte verdadero en el Sur; Sur en el Norte), pisos y muros de alta masa térmica que liberan calor de noche, y ventilación cruzada nocturna para evitar sobrecalentamiento estival.`,
+        svg: `<svg viewBox="0 0 440 200" role="img" aria-label="Esquema de casa solar pasiva con ganancia directa de sol y liberación nocturna por masa térmica">
+          <circle cx="52" cy="48" r="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="72" y1="60" x2="170" y2="120" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="5 3" />
+          <line x1="68" y1="72" x2="145" y2="145" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 3" />
+          <polygon points="120,85 235,35 350,85" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+          <rect x="135" y="85" width="200" height="82" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <!-- Ventana orientada -->
+          <rect x="132" y="102" width="8" height="44" fill="var(--data-1)" />
+          <!-- Masa térmica piso y muro -->
+          <rect x="145" y="152" width="180" height="14" fill="var(--data-4)" />
+          <rect x="298" y="92" width="24" height="60" fill="var(--data-4)" />
+          <text x="230" y="120" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Aporte directo</text>
+          <text x="230" y="138" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--tertiary)">Masa térmica almacena calor</text>
+          <text x="385" y="115" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--secondary)">Ventilación</text>
+          <text x="385" y="128" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--secondary)">nocturna</text>
+        </svg>`
+      }
+    };
+
+    const bioRoutes = {
+      seco: {
+        name: `Combustión Directa y Gasificación`,
+        category: `Proceso Termoquímico · Biomasa seca (&lt; 20% humedad)`,
+        feed: `Bagazo de caña, cáscara de arroz, chips madereros, pellets`,
+        process: `Oxidación con exceso de aire (combustión en caldera de alto rendimiento) o aire limitado (gasificación a gas pobre/syngas).`,
+        product: `Vapor de proceso, calefacción industrial y cogeneración eléctrica`,
+        note: `Ideal para industrias agroalimentarias y forestales que valorizan sus propios residuos secos en sitio, reduciendo pasivos ambientales y consumo de gas o carbón.`
+      },
+      pirolisis: {
+        name: `Pirólisis (Descomposición sin oxígeno)`,
+        category: `Proceso Termoquímico · Biomasa lignocelulósica seca`,
+        feed: `Astillas forestales, paja y residuos leñosos secos`,
+        process: `Calentamiento a alta temperatura en ausencia de oxígeno tras secado previo con gases del propio proceso.`,
+        product: `~225 kg/t de líquidos (25 MJ/kg) + ~75 kg/t de biocarbón/coque (21 MJ/kg)`,
+        note: `Permite densificar biomasa de bajo valor volumétrico en combustibles líquidos transportables (aceite de pirólisis) y carbón vegetal estable.`
+      },
+      humedo: {
+        name: `Digestión Anaerobia (Biogás)`,
+        category: `Proceso Bioquímico · Biomasa húmeda`,
+        feed: `Estiércol ganadero, aguas residuales, residuos orgánicos urbanos (RSU)`,
+        process: `Bacterias anaerobias degradan materia orgánica sin oxígeno en biodigestores (diseño hindú de campana flotante o chino).`,
+        product: `Biogás (50–70% metano CH₄ + 30–50% CO₂) + biofertilizante estabilizado`,
+        note: `A diferencia de la quema térmica, el digestor aprovecha residuos muy húmedos sin gasto energético de secado previo, generando gas combustible y abono agrícola.`
+      },
+      azucar: {
+        name: `Fermentación Alcohólica (Bioetanol)`,
+        category: `Proceso Bioquímico · Azúcares, almidón o celulosa`,
+        feed: `Caña de azúcar, maíz, sorgo dulce o biomasa celulósica hidrolizada`,
+        process: `Pretratamiento e hidrólisis enzimática hacia azúcares simples, seguido de fermentación biológica y destilación.`,
+        product: `Bioetanol líquido para mezcla o sustitución de nafta/gasolina`,
+        note: `Cuando la materia prima contiene almidón o celulosa, requiere hidrólisis previa. Su planificación exige evitar competencia por suelo agrícola destinado a alimentos.`
+      },
+      aceite: {
+        name: `Transesterificación (Biodiésel)`,
+        category: `Proceso Químico · Lípidos y aceites vegetales`,
+        feed: `Aceite de soja, colza, girasol, palma o aceites de fritura usados`,
+        process: `Reacción química de triglicéridos con alcohol en presencia de catalizador para separar ésteres metílicos y glicerina.`,
+        product: `Biodiésel líquido apto para motores de encendido por compresión (diésel)`,
+        note: `Permite reutilizar aceites residuales urbanos e industriales, sustituyendo gasoil fósil con menor emisión neta de azufre y partículas.`
+      }
+    };
+
+    const matrixData = [
+      {
+        tech: `Solar Fotovoltaica (FV)`,
+        groups: [`rural`, `termico`],
+        recurso: `Radiación solar directa y difusa`,
+        principio: `Efecto fotoeléctrico en unión semiconductora (silicio)`,
+        producto: `Electricidad CC &rarr; CA`,
+        disp: `Intermitente diurna (requiere BESS o red)`,
+        limite: `Sin generación nocturna; depende de nubosidad y espacio`
+      },
+      {
+        tech: `Solar Térmica y CSP`,
+        groups: [`termico`, `firme`],
+        recurso: `Radiación solar (directa para CSP)`,
+        principio: `Efecto invernadero / concentración térmica en sales o agua`,
+        producto: `Calor (ACS &lt;90°C) o electricidad por vapor (&gt;500°C)`,
+        disp: `Diurna; con sales fundidas extiende despacho nocturno`,
+        limite: `CSP exige alta radiación directa y terrenos amplios`
+      },
+      {
+        tech: `Energía Eólica`,
+        groups: [`rural`],
+        recurso: `Energía cinética del viento (4–25 m/s)`,
+        principio: `Aerodinámica de palas &rarr; rotación &rarr; generador (P &prop; v³, Betz 59,3%)`,
+        producto: `Electricidad (red / aislada) o bombeo mecánico`,
+        disp: `Estocástica / variable según sitio`,
+        limite: `Alta sensibilidad a velocidad del viento; requiere respaldo o BESS`
+      },
+      {
+        tech: `Energía Geotérmica`,
+        groups: [`firme`, `termico`],
+        recurso: `Calor endógeno del subsuelo (45–350 °C)`,
+        principio: `Uso directo, ciclo binario orgánico, flash o vapor seco`,
+        producto: `Electricidad de base o calefacción urbana/agrícola`,
+        disp: `Continua (~95% de disponibilidad anual)`,
+        limite: `Alta entalpía limitada a zonas tectónicas; exige reinyección`
+      },
+      {
+        tech: `Biomasa Termoquímica`,
+        groups: [`firme`, `termico`],
+        recurso: `Residuos secos forestales y agroindustriales`,
+        principio: `Combustión directa, gasificación (syngas) o pirólisis`,
+        producto: `Calor industrial, vapor, electricidad (cogeneración) y bioaceite`,
+        disp: `Gestionable y almacenable como combustible sólido`,
+        limite: `Baja densidad energética (3.500 kcal/kg); requiere baja humedad`
+      },
+      {
+        tech: `Bioenergía Bioquímica / Química`,
+        groups: [`firme`, `rural`, `transporte`],
+        recurso: `Residuos húmedos, azúcares y aceites vegetales`,
+        principio: `Digestión anaerobia, fermentación o transesterificación`,
+        producto: `Biogás (CH₄), bioetanol y biodiésel`,
+        disp: `Almacenable en gasómetros o tanques líquidos`,
+        limite: `Control biológico en digestores; evitar desplazar cultivos alimentarios`
+      }
+    ];
+
+    const quizCases = [
+      {
+        id: `q1`,
+        scenario: `Caso 01 · Planta procesadora de caña de azúcar con grandes volúmenes de bagazo seco (humedad &lt; 18%) que necesita vapor de proceso y electricidad continua para su fábrica.`,
+        options: [
+          { key: `bio_termo`, label: `Bioenergía termoquímica (combustión directa / cogeneración)` },
+          { key: `bio_anaerobia`, label: `Digestión anaerobia para producir biogás` },
+          { key: `geo_dry`, label: `Geotermia de vapor seco directo` },
+          { key: `eolica`, label: `Microaerogeneradores en techo` }
+        ],
+        answer: `bio_termo`,
+        explain: `El bagazo es un residuo lignocelulósico seco ideal para conversión termoquímica (combustión o gasificación) en calderas de cogeneración que entregan simultáneamente vapor industrial y electricidad firme.`
+      },
+      {
+        id: `q2`,
+        scenario: `Caso 02 · Zona cordillerana con reservorio subterráneo de agua caliente a 125 °C (entalpía media) y estricta exigencia ambiental de cero descarga química superficial.`,
+        options: [
+          { key: `geo_flash`, label: `Geotermia de expansión súbita (Flash) abierta` },
+          { key: `geo_binario`, label: `Geotermia de ciclo binario con reinyección del 100%` },
+          { key: `solar_csp`, label: `Torre solar CSP con sodio fundido` },
+          { key: `bio_pirolisis`, label: `Pirólisis de residuos urbanos` }
+        ],
+        answer: `geo_binario`,
+        explain: `Por debajo de 150 °C, el vapor convencional/flash pierde viabilidad. El ciclo binario transfiere el calor en un intercambiador cerrado a un fluido secundario orgánico y reinyecta el 100% del agua geotérmica al subsuelo.`
+      },
+      {
+        id: `q3`,
+        scenario: `Caso 03 · Establecimiento ganadero aislado de la red que genera toneladas diarias de estiércol líquido y residuos orgánicos húmedos, buscando gas combustible para calefacción y bioabono.`,
+        options: [
+          { key: `bio_etanol`, label: `Fermentación alcohólica para bioetanol` },
+          { key: `bio_pirolisis`, label: `Pirólisis seca a 500 °C` },
+          { key: `bio_biogas`, label: `Biodigestión anaerobia (biogás CH₄ + biofertilizante)` },
+          { key: `solar_pasiva`, label: `Muro acumulador solar pasivo` }
+        ],
+        answer: `bio_biogas`,
+        explain: `Los sustratos con muy alto contenido de humedad (estiércol, efluentes) no deben secarse para quemarse; la digestión anaerobia bacteriana convierte esos residuos en biogás (50–70% metano) y deja un efluente fertilizante estabilizado.`
+      },
+      {
+        id: `q4`,
+        scenario: `Caso 04 · Localidad patagónica con vientos promedio sostenidos de 11 m/s donde se busca instalar un parque eólico; un estudiante afirma que el rotor extraerá el 95% de la energía cinética del viento.`,
+        options: [
+          { key: `betz_si`, label: `Es correcto si se usa un multiplicador de rendimiento 98%` },
+          { key: `betz_no`, label: `Es físicamente imposible: el Límite de Betz fija un máximo teórico de 59,3%` },
+          { key: `solar_fv`, label: `Solo es posible combinándolo con paneles fotovoltaicos` },
+          { key: `bandera`, label: `A 11 m/s el aerogenerador entra en posición de bandera y se detiene` }
+        ],
+        answer: `betz_no`,
+        explain: `Aunque la potencia crece con v³, el viento no puede quedar en velocidad cero al cruzar el rotor. El Límite de Betz demuestra que el máximo teórico extraíble es 59,3%, y la puesta en bandera ocurre recién sobre ~25 m/s.`
+      },
+      {
+        id: `q5`,
+        scenario: `Caso 05 · Hospital urbano con alta demanda diaria de agua caliente sanitaria (ACS a 60 °C) y superficie de azotea limitada para captar radiación solar.`,
+        options: [
+          { key: `solar_termica`, label: `Colectores solares térmicos planos (eficiencia térmica ~60%)` },
+          { key: `solar_csp`, label: `Campo de helióstatos de torre solar (&gt;500 °C)` },
+          { key: `bio_biodiesel`, label: `Planta de transesterificación de biodiésel` },
+          { key: `geo_dry`, label: `Planta geotérmica de vapor seco` }
+        ],
+        answer: `solar_termica`,
+        explain: `Para ACS a baja temperatura en espacio acotado, la solar térmica de colectores planos aprovecha el efecto invernadero con eficiencias térmicas cercanas al 60%, triplicando la energía útil por m² frente a calentar agua con electricidad FV.`
+      },
+      {
+        id: `q6`,
+        scenario: `Caso 06 · Flota municipal de transporte pesado con motores diésel que busca reducir emisiones de azufre reciclando aceites vegetales de fritura recolectados en la ciudad.`,
+        options: [
+          { key: `bio_etanol`, label: `Bioetanol por fermentación de azúcares` },
+          { key: `bio_biodiesel`, label: `Biodiésel obtenido por transesterificación química` },
+          { key: `solar_fv`, label: `Inyección solar fotovoltaica directa sin baterías` },
+          { key: `geo_baja`, label: `Bomba de calor geotérmica de baja entalpía` }
+        ],
+        answer: `bio_biodiesel`,
+        explain: `Los aceites vegetales vírgenes o usados se transforman mediante el proceso químico de transesterificación en biodiésel, compatible con motores diésel existentes y libre de azufre.`
+      }
+    ];
+
+    // =========================================================
+    // MÓDULO 01: SOLAR
+    // =========================================================
+    function setSolarMode(mode) {
+      if (!solarModes[mode]) return;
+      appState.solarMode = mode;
+
+      const btns = {
+        fv: document.getElementById('btn-solar-fv'),
+        termica: document.getElementById('btn-solar-termica'),
+        pasiva: document.getElementById('btn-solar-pasiva')
+      };
+      Object.keys(btns).forEach(function (k) {
+        if (btns[k]) {
+          btns[k].classList.toggle('gold-active', k === mode);
+        }
+      });
+
+      const stage = document.getElementById('solar-diagram-stage');
+      if (stage) stage.innerHTML = solarModes[mode].svg;
+
+      const desc = document.getElementById('solar-mode-desc');
+      if (desc) {
+        desc.innerHTML = `<span class="tag-chip">${solarModes[mode].badge}</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">${solarModes[mode].title}</h3>
+          <p class="prose" style="font-size: 0.94rem; margin-top: var(--space-xs);">${solarModes[mode].desc}</p>`;
+      }
+      persistState();
+    }
+
+    function updateSolarCalc() {
+      const area = Number(appState.solarArea) || 20;
+      const hsp = Number(appState.solarHsp) || 5.2;
+      const incident = area * hsp;
+      const fvOut = incident * 0.20;
+      const thOut = incident * 0.60;
+
+      const elAreaB = document.getElementById('solar-area-badge');
+      const elHspB = document.getElementById('solar-hsp-badge');
+      const elInc = document.getElementById('solar-out-incident');
+      const elFv = document.getElementById('solar-out-fv');
+      const elTh = document.getElementById('solar-out-th');
+
+      if (elAreaB) elAreaB.textContent = `${area} m²`;
+      if (elHspB) elHspB.textContent = `${hsp.toFixed(1).replace('.', ',')} h`;
+      if (elInc) elInc.textContent = `${incident.toFixed(1).replace('.', ',')} kWh/d`;
+      if (elFv) elFv.textContent = `${fvOut.toFixed(1).replace('.', ',')} kWh/d`;
+      if (elTh) elTh.textContent = `${thOut.toFixed(1).replace('.', ',')} kWh/d`;
+    }
+
+    function syncSolarAreaFromSlider(val) {
+      const clamped = Math.max(2, Math.min(200, Number(val) || 20));
+      appState.solarArea = clamped;
+      const num = document.getElementById('solar-area-num');
+      if (num) num.value = clamped;
+      updateSolarCalc();
+      persistState();
+    }
+
+    function syncSolarAreaFromNumber(val) {
+      const clamped = Math.max(2, Math.min(200, Number(val) || 20));
+      appState.solarArea = clamped;
+      const slider = document.getElementById('solar-area-slider');
+      if (slider) slider.value = clamped;
+      updateSolarCalc();
+      persistState();
+    }
+
+    function syncSolarHspFromSlider(val) {
+      const clamped = Math.max(2, Math.min(7.5, Number(val) || 5.2));
+      appState.solarHsp = clamped;
+      const num = document.getElementById('solar-hsp-num');
+      if (num) num.value = clamped;
+      updateSolarCalc();
+      persistState();
+    }
+
+    function syncSolarHspFromNumber(val) {
+      const clamped = Math.max(2, Math.min(7.5, Number(val) || 5.2));
+      appState.solarHsp = clamped;
+      const slider = document.getElementById('solar-hsp-slider');
+      if (slider) slider.value = clamped;
+      updateSolarCalc();
+      persistState();
+    }
+
+    // =========================================================
+    // MÓDULO 02: EÓLICA
+    // =========================================================
+    function formatPower(watts) {
+      if (watts >= 1000000) {
+        return `${(watts / 1000000).toFixed(2).replace('.', ',')} MW`;
+      }
+      if (watts >= 1000) {
+        return `${(watts / 1000).toFixed(1).replace('.', ',')} kW`;
+      }
+      return `${Math.round(watts)} W`;
+    }
+
+    function updateWindLab() {
+      const v = Number(appState.windSpeed) || 9.0;
+      const d = Number(appState.windDiam) || 40;
+      const area = Math.PI * Math.pow(d / 2, 2);
+      const pt = 0.625 * area * Math.pow(v, 3);
+      const betz = pt * 0.593;
+
+      let elec = 0;
+      let regimeText = `Operación nominal`;
+      let statusSvg = `GIRO ACTIVO · ${v.toFixed(1).replace('.', ',')} m/s`;
+      let period = Math.max(0.55, 10 / Math.max(v, 1));
+      let paused = false;
+
+      if (v < 4) {
+        elec = 0;
+        regimeText = `Bajo arranque (< 4 m/s)`;
+        statusSvg = `DETENIDO (< 4 m/s)`;
+        paused = true;
+      } else if (v > 25) {
+        elec = 0;
+        regimeText = `Puesta en bandera (> 25 m/s)`;
+        statusSvg = `FRENADO EN BANDERA`;
+        paused = true;
+      } else {
+        elec = pt * 0.42;
+      }
+
+      let scaleText = `Aerogenerador medio`;
+      if (d <= 10) scaleText = `Microaerogenerador`;
+      else if (d >= 80) scaleText = `Gran escala (MW)`;
+
+      const elRegime = document.getElementById('wind-regime-label');
+      const elScale = document.getElementById('wind-scale-label');
+      const elPt = document.getElementById('wind-out-pt');
+      const elBetz = document.getElementById('wind-out-betz');
+      const elElec = document.getElementById('wind-out-elec');
+      const elSvgStatus = document.getElementById('wind-svg-status');
+      const rotorAnim = document.getElementById('wind-rotor-anim');
+
+      if (elRegime) elRegime.textContent = regimeText;
+      if (elScale) elScale.textContent = scaleText;
+      if (elPt) elPt.textContent = formatPower(pt);
+      if (elBetz) elBetz.textContent = formatPower(betz);
+      if (elElec) elElec.textContent = elec > 0 ? formatPower(elec) : `0 kW (corte)`;
+      if (elSvgStatus) elSvgStatus.textContent = statusSvg;
+      if (rotorAnim) {
+        rotorAnim.style.setProperty('--rotor-period', `${period.toFixed(2)}s`);
+        rotorAnim.classList.toggle('paused', paused);
+      }
+
+      // Dibujar gráfico de curva cúbica P(v) para el área actual
+      const curveStage = document.getElementById('wind-curve-stage');
+      if (curveStage) {
+        const maxV = 28;
+        const maxPtRef = 0.625 * area * Math.pow(25, 3);
+        const w = 280;
+        const h = 210;
+        const padL = 34;
+        const padR = 16;
+        const padT = 22;
+        const padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        let pathTheory = '';
+        let pathBetz = '';
+        for (let i = 0; i <= 25; i++) {
+          const x = padL + (i / maxV) * plotW;
+          const pVal = 0.625 * area * Math.pow(i, 3);
+          const yT = padT + plotH - (pVal / maxPtRef) * plotH;
+          const yB = padT + plotH - ((pVal * 0.593) / maxPtRef) * plotH;
+          pathTheory += (i === 0 ? `M${x.toFixed(1)},${yT.toFixed(1)}` : ` L${x.toFixed(1)},${yT.toFixed(1)}`);
+          pathBetz += (i === 0 ? `M${x.toFixed(1)},${yB.toFixed(1)}` : ` L${x.toFixed(1)},${yB.toFixed(1)}`);
+        }
+
+        const curX = padL + (Math.min(v, maxV) / maxV) * plotW;
+        const curY = padT + plotH - (Math.min(betz, maxPtRef) / maxPtRef) * plotH;
+        const x4 = padL + (4 / maxV) * plotW;
+        const x25 = padL + (25 / maxV) * plotW;
+
+        curveStage.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Curva cúbica de potencia eólica respecto a la velocidad del viento y Límite de Betz">
+          <rect x="${padL}" y="${padT}" width="${(x4 - padL).toFixed(1)}" height="${plotH}" fill="var(--surface-container-high)" opacity="0.7" />
+          <rect x="${x25.toFixed(1)}" y="${padT}" width="${(padL + plotW - x25).toFixed(1)}" height="${plotH}" fill="var(--error-bg)" opacity="0.7" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--outline)" stroke-width="1" />
+          <line x1="${x4.toFixed(1)}" y1="${padT}" x2="${x4.toFixed(1)}" y2="${padT + plotH}" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+          <line x1="${x25.toFixed(1)}" y1="${padT}" x2="${x25.toFixed(1)}" y2="${padT + plotH}" stroke="var(--error)" stroke-dasharray="3 3" />
+          <path d="${pathTheory}" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3" />
+          <path d="${pathBetz}" fill="none" stroke="var(--data-1)" stroke-width="2.5" />
+          <circle cx="${curX.toFixed(1)}" cy="${Math.max(padT, curY).toFixed(1)}" r="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="${padL + 6}" y="${padT + 14}" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Teórica (v³)</text>
+          <text x="${padL + 6}" y="${padT + 27}" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">Límite Betz (59,3%)</text>
+          <text x="${x4.toFixed(1)}" y="${h - 14}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">4</text>
+          <text x="${x25.toFixed(1)}" y="${h - 14}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--error)">25 m/s</text>
+          <text x="${padL + plotW / 2}" y="${h - 4}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Velocidad del viento</text>
+        </svg>`;
+      }
+    }
+
+    function syncWindSpeedFromSlider(val) {
+      const clamped = Math.max(1, Math.min(28, Number(val) || 9));
+      appState.windSpeed = clamped;
+      const num = document.getElementById('wind-speed-num');
+      if (num) num.value = clamped;
+      updateWindLab();
+      persistState();
+    }
+
+    function syncWindSpeedFromNumber(val) {
+      const clamped = Math.max(1, Math.min(28, Number(val) || 9));
+      appState.windSpeed = clamped;
+      const slider = document.getElementById('wind-speed-slider');
+      if (slider) slider.value = clamped;
+      updateWindLab();
+      persistState();
+    }
+
+    function syncWindDiamFromSlider(val) {
+      const clamped = Math.max(4, Math.min(120, Number(val) || 40));
+      appState.windDiam = clamped;
+      const num = document.getElementById('wind-diam-num');
+      if (num) num.value = clamped;
+      updateWindLab();
+      persistState();
+    }
+
+    function syncWindDiamFromNumber(val) {
+      const clamped = Math.max(4, Math.min(120, Number(val) || 40));
+      appState.windDiam = clamped;
+      const slider = document.getElementById('wind-diam-slider');
+      if (slider) slider.value = clamped;
+      updateWindLab();
+      persistState();
+    }
+
+    // =========================================================
+    // MÓDULO 03: GEOTÉRMICA
+    // =========================================================
+    function applyGeoPreset(temp, flow) {
+      appState.geoTemp = temp;
+      appState.geoFlow = flow;
+      const tS = document.getElementById('geo-temp-slider');
+      const tN = document.getElementById('geo-temp-num');
+      const fS = document.getElementById('geo-flow-slider');
+      const fN = document.getElementById('geo-flow-num');
+      if (tS) tS.value = temp;
+      if (tN) tN.value = temp;
+      if (fS) fS.value = flow;
+      if (fN) fN.value = flow;
+      updateGeoLab();
+      persistState();
+    }
+
+    function updateGeoLab() {
+      const temp = Number(appState.geoTemp) || 210;
+      const flow = Number(appState.geoFlow) || 90;
+
+      let enthalpyTag = `Baja entalpía`;
+      let tech = `Uso térmico directo`;
+      let powerText = ``;
+      let reinjText = `100% circuito cerrado`;
+      let activePreset = `direct`;
+
+      if (temp < 100) {
+        enthalpyTag = `Baja entalpía (< 100 °C)`;
+        tech = `Calefacción / Bomba de calor`;
+        const mwt = flow * 4.18 * Math.max(temp - 35, 10) / 1000;
+        powerText = `${mwt.toFixed(1).replace('.', ',')} MWt`;
+        reinjText = `100% retorno al subsuelo`;
+        activePreset = `direct`;
+      } else if (temp <= 150) {
+        enthalpyTag = `Entalpía media (100–150 °C)`;
+        tech = `Planta de Ciclo Binario`;
+        const mwe = (flow * 4.18 * (temp - 65) * 0.11) / 1000;
+        powerText = `${mwe.toFixed(1).replace('.', ',')} MWe`;
+        reinjText = `100% agua reinyectada`;
+        activePreset = `binary`;
+      } else if (temp <= 240) {
+        enthalpyTag = `Alta entalpía (mezcla líquido-vapor)`;
+        tech = `Expansión Súbita (Flash)`;
+        const mwe = (flow * 4.18 * (temp - 75) * 0.21) / 1000;
+        powerText = `${mwe.toFixed(1).replace('.', ',')} MWe`;
+        reinjText = `Salmuera reinyectada`;
+        activePreset = `flash`;
+      } else {
+        enthalpyTag = `Alta entalpía (vapor seco)`;
+        tech = `Turbina de Vapor Directo`;
+        const mwe = (flow * 4.18 * (temp - 80) * 0.29) / 1000;
+        powerText = `${mwe.toFixed(1).replace('.', ',')} MWe`;
+        reinjText = `Condensado reinyectado`;
+        activePreset = `dry`;
+      }
+
+      const presets = {
+        direct: document.getElementById('geo-preset-direct'),
+        binary: document.getElementById('geo-preset-binary'),
+        flash: document.getElementById('geo-preset-flash'),
+        dry: document.getElementById('geo-preset-dry')
+      };
+      Object.keys(presets).forEach(function (k) {
+        if (presets[k]) presets[k].classList.toggle('is-active', k === activePreset);
+      });
+
+      const elTag = document.getElementById('geo-enthalpy-tag');
+      const elFlowB = document.getElementById('geo-flow-badge');
+      const elTech = document.getElementById('geo-out-tech');
+      const elPow = document.getElementById('geo-out-power');
+      const elReinj = document.getElementById('geo-out-reinj');
+
+      if (elTag) elTag.textContent = enthalpyTag;
+      if (elFlowB) elFlowB.textContent = `${flow} kg/s`;
+      if (elTech) elTech.textContent = tech;
+      if (elPow) elPow.textContent = powerText;
+      if (elReinj) elReinj.textContent = reinjText;
+
+      const stage = document.getElementById('geo-diagram-stage');
+      if (stage) {
+        let surfaceLabel = `INTERCAMBIADOR TÉRMICO`;
+        let secBox = `RED URBANA / INVERNADEROS`;
+        if (activePreset === `binary`) {
+          surfaceLabel = `CAMBIADOR + FLUIDO ORGÁNICO`;
+          secBox = `TURBINA CICLO CERRADO`;
+        } else if (activePreset === `flash`) {
+          surfaceLabel = `SEPARADOR FLASH (CAÍDA P)`;
+          secBox = `TURBINA + CONDENSADOR`;
+        } else if (activePreset === `dry`) {
+          surfaceLabel = `SEPARADOR DE SÓLIDOS/GASES`;
+          secBox = `TURBINA VAPOR DIRECTO`;
+        }
+
+        stage.innerHTML = `<svg viewBox="0 0 440 210" role="img" aria-label="Esquema geotérmico de pozo productor, planta de superficie y pozo de reinyección">
+          <!-- Subsuelo -->
+          <rect x="10" y="108" width="420" height="92" rx="4" fill="var(--surface-container-high)" />
+          <line x1="10" y1="108" x2="430" y2="108" stroke="var(--outline)" stroke-width="2" />
+          <rect x="30" y="148" width="380" height="42" rx="4" fill="var(--tint-geo)" stroke="var(--data-4)" stroke-width="1.5" />
+          <text x="220" y="173" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-4)">ACUÍFERO PERMEABLE · ${temp} °C · ${flow} kg/s</text>
+
+          <!-- Pozo de producción (subida) -->
+          <rect x="88" y="64" width="14" height="96" fill="var(--data-4)" />
+          <polygon points="84,82 95,68 106,82" fill="var(--on-primary)" />
+          <text x="95" y="130" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-primary)">SUBE</text>
+
+          <!-- Pozo de reinyección (bajada) -->
+          <rect x="338" y="64" width="14" height="96" fill="var(--data-1)" />
+          <polygon points="334,132 345,146 356,132" fill="var(--on-primary)" />
+          <text x="345" y="96" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-primary)">REINYECCIÓN</text>
+
+          <!-- Planta en superficie -->
+          <rect x="70" y="20" width="140" height="48" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="140" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--on-surface)">${surfaceLabel}</text>
+          <text x="140" y="56" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Captación en superficie</text>
+
+          <line x1="210" y1="44" x2="244" y2="44" stroke="var(--outline)" stroke-width="2" />
+          <polygon points="242,39 250,44 242,49" fill="var(--outline)" />
+
+          <rect x="252" y="20" width="148" height="48" rx="4" fill="var(--data-1)" />
+          <text x="326" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--on-primary)">${secBox}</text>
+          <text x="326" y="56" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--primary-container)">${powerText}</text>
+        </svg>`;
+      }
+    }
+
+    function syncGeoTempFromSlider(val) {
+      const clamped = Math.max(45, Math.min(300, Number(val) || 210));
+      appState.geoTemp = clamped;
+      const num = document.getElementById('geo-temp-num');
+      if (num) num.value = clamped;
+      updateGeoLab();
+      persistState();
+    }
+
+    function syncGeoTempFromNumber(val) {
+      const clamped = Math.max(45, Math.min(300, Number(val) || 210));
+      appState.geoTemp = clamped;
+      const slider = document.getElementById('geo-temp-slider');
+      if (slider) slider.value = clamped;
+      updateGeoLab();
+      persistState();
+    }
+
+    function syncGeoFlowFromSlider(val) {
+      const clamped = Math.max(15, Math.min(160, Number(val) || 90));
+      appState.geoFlow = clamped;
+      const num = document.getElementById('geo-flow-num');
+      if (num) num.value = clamped;
+      updateGeoLab();
+      persistState();
+    }
+
+    function syncGeoFlowFromNumber(val) {
+      const clamped = Math.max(15, Math.min(160, Number(val) || 90));
+      appState.geoFlow = clamped;
+      const slider = document.getElementById('geo-flow-slider');
+      if (slider) slider.value = clamped;
+      updateGeoLab();
+      persistState();
+    }
+
+    // =========================================================
+    // MÓDULO 04: BIOENERGÍA
+    // =========================================================
+    function setBioRoute(routeKey) {
+      if (!bioRoutes[routeKey]) return;
+      appState.bioRoute = routeKey;
+
+      const keys = ['seco', 'pirolisis', 'humedo', 'azucar', 'aceite'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`bio-btn-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === routeKey);
+      });
+
+      const r = bioRoutes[routeKey];
+      const stage = document.getElementById('bio-diagram-stage');
+      if (stage) {
+        const isThermo = (routeKey === 'seco' || routeKey === 'pirolisis');
+        const isBio = (routeKey === 'humedo' || routeKey === 'azucar');
+        const isChem = (routeKey === 'aceite');
+
+        stage.innerHTML = `<svg viewBox="0 0 460 215" role="img" aria-label="Flujo de conversión bioenergética para ${r.name}">
+          <!-- Nodo Origen -->
+          <rect x="12" y="72" width="118" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2" />
+          <text x="71" y="96" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--positive)">SUSTRATO</text>
+          <text x="71" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">${isThermo ? 'Biomasa seca' : (isBio ? 'Biomasa húmeda' : 'Lípidos / Aceite')}</text>
+
+          <!-- Ramas de proceso -->
+          <line x1="130" y1="106" x2="165" y2="45" stroke="${isThermo ? 'var(--data-4)' : 'var(--data-context)'}" stroke-width="${isThermo ? '2.5' : '1.2'}" />
+          <line x1="130" y1="106" x2="165" y2="106" stroke="${isBio ? 'var(--data-3)' : 'var(--data-context)'}" stroke-width="${isBio ? '2.5' : '1.2'}" />
+          <line x1="130" y1="106" x2="165" y2="167" stroke="${isChem ? 'var(--data-2)' : 'var(--data-context)'}" stroke-width="${isChem ? '2.5' : '1.2'}" />
+
+          <!-- Caja Termoquímica -->
+          <rect x="165" y="20" width="136" height="48" rx="4" fill="${isThermo ? 'var(--tint-geo)' : 'var(--surface-container-low)'}" stroke="${isThermo ? 'var(--data-4)' : 'var(--outline-variant)'}" stroke-width="${isThermo ? '2' : '1'}" />
+          <text x="233" y="40" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="${isThermo ? 'var(--data-4)' : 'var(--on-surface-variant)'}">TERMOQUÍMICO</text>
+          <text x="233" y="56" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">${routeKey === 'pirolisis' ? 'Pirólisis (sin O₂)' : 'Combustión / Gasif.'}</text>
+
+          <!-- Caja Bioquímica -->
+          <rect x="165" y="82" width="136" height="48" rx="4" fill="${isBio ? 'var(--positive-bg)' : 'var(--surface-container-low)'}" stroke="${isBio ? 'var(--data-3)' : 'var(--outline-variant)'}" stroke-width="${isBio ? '2' : '1'}" />
+          <text x="233" y="102" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="${isBio ? 'var(--positive)' : 'var(--on-surface-variant)'}">BIOQUÍMICO</text>
+          <text x="233" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">${routeKey === 'azucar' ? 'Fermentación' : 'Digestión anaerobia'}</text>
+
+          <!-- Caja Química -->
+          <rect x="165" y="144" width="136" height="48" rx="4" fill="${isChem ? 'var(--tint-solar)' : 'var(--surface-container-low)'}" stroke="${isChem ? 'var(--data-2)' : 'var(--outline-variant)'}" stroke-width="${isChem ? '2' : '1'}" />
+          <text x="233" y="164" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="${isChem ? 'var(--tertiary)' : 'var(--on-surface-variant)'}">QUÍMICO</text>
+          <text x="233" y="180" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Transesterificación</text>
+
+          <!-- Salida al vector energético -->
+          <line x1="301" y1="${isThermo ? 44 : (isBio ? 106 : 168)}" x2="332" y2="106" stroke="var(--outline)" stroke-width="2" />
+          <rect x="332" y="68" width="118" height="76" rx="4" fill="var(--data-3)" />
+          <text x="391" y="92" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--on-primary)">VECTOR ÚTIL</text>
+          <text x="391" y="112" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">${routeKey === 'seco' ? 'Vapor / Elec.' : (routeKey === 'pirolisis' ? 'Bioaceite + Coque' : (routeKey === 'humedo' ? 'Biogás (CH₄)' : (routeKey === 'azucar' ? 'Bioetanol' : 'Biodiésel')))}</text>
+        </svg>`;
+      }
+
+      const detail = document.getElementById('bio-detail-box');
+      if (detail) {
+        detail.innerHTML = `<span class="tag-chip pine">${r.category}</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">${r.name}</h3>
+          <p class="prose" style="font-size: 0.92rem; margin-top: var(--space-xs);"><strong>Insumos:</strong> ${r.feed}</p>
+          <p class="prose" style="font-size: 0.92rem; margin-top: var(--space-xs);"><strong>Producto:</strong> ${r.product}</p>
+          <p class="muted-caption" style="margin-top: var(--space-xs);">${r.note}</p>`;
+      }
+      persistState();
+    }
+
+    // =========================================================
+    // MÓDULO 05: MATRIZ COMPARATIVA
+    // =========================================================
+    function filterMatrix(filterKey) {
+      appState.matrixFilter = filterKey;
+      const keys = ['all', 'firme', 'termico', 'rural', 'transporte'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`filter-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === filterKey);
+      });
+
+      const tbody = document.getElementById('matrix-tbody');
+      if (!tbody) return;
+
+      const filtered = matrixData.filter(function (row) {
+        return filterKey === 'all' || row.groups.indexOf(filterKey) !== -1;
+      });
+
+      tbody.innerHTML = filtered.map(function (row) {
+        return `<tr>
+          <td><strong>${row.tech}</strong></td>
+          <td>${row.recurso}</td>
+          <td>${row.principio}</td>
+          <td>${row.producto}</td>
+          <td>${row.disp}</td>
+          <td>${row.limite}</td>
+        </tr>`;
+      }).join('');
+
+      persistState();
+    }
+
+    // =========================================================
+    // MÓDULO 06: DIAGNÓSTICO DE CAPACIDAD
+    // =========================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = quizCases.map(function (item, idx) {
+        const chosen = appState.quizAnswers[item.id];
+        const isAnswered = typeof chosen === 'string';
+        const isCorrect = isAnswered && chosen === item.answer;
+
+        const optionsHtml = item.options.map(function (opt) {
+          let extraClass = '';
+          if (isAnswered) {
+            if (opt.key === item.answer) extraClass = 'is-active';
+            else if (opt.key === chosen) extraClass = 'gold-active';
+          }
+          return `<button type="button" class="btn quiz-option ${extraClass}" onclick="answerQuiz('${item.id}', '${opt.key}')">
+            ${opt.label}
+          </button>`;
+        }).join('');
+
+        return `<article class="aside-box" style="border-radius: var(--rounded); background: var(--surface-container-low); border: var(--card-border); border-top: var(--section-rule);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <span class="index-num">ESCENARIO 0${idx + 1}</span>
+            ${isAnswered ? `<span class="tag-chip ${isCorrect ? 'pine' : 'brick'}">${isCorrect ? 'Correcto' : 'Revisar criterio'}</span>` : `<span class="dossier-meta">Sin responder</span>`}
+          </div>
+          <p class="prose" style="font-weight: 500;">${item.scenario}</p>
+          <div class="quiz-options">${optionsHtml}</div>
+          <div class="quiz-feedback ${isAnswered ? (isCorrect ? 'visible correct' : 'visible incorrect') : ''}">
+            <strong>${isCorrect ? 'Criterio técnico correcto.' : 'Opción imprecisa.'}</strong> ${item.explain}
+          </div>
+        </article>`;
+      }).join('');
+
+      updateQuizStats();
+    }
+
+    function updateQuizStats() {
+      const total = quizCases.length;
+      let answeredCount = 0;
+      let scoreCount = 0;
+
+      quizCases.forEach(function (item) {
+        const ans = appState.quizAnswers[item.id];
+        if (typeof ans === 'string') {
+          answeredCount++;
+          if (ans === item.answer) scoreCount++;
+        }
+      });
+
+      const pct = Math.round((answeredCount / total) * 100);
+      const lbl = document.getElementById('quiz-progress-label');
+      const bar = document.getElementById('quiz-progress-bar');
+      const scr = document.getElementById('quiz-score-val');
+
+      if (lbl) lbl.textContent = `Progreso: ${answeredCount} de ${total} escenarios completados`;
+      if (bar) bar.style.width = `${pct}%`;
+      if (scr) scr.textContent = `${scoreCount} / ${total}`;
+    }
+
+    function answerQuiz(questionId, optionKey) {
+      appState.quizAnswers[questionId] = optionKey;
+      const resetBtn = document.getElementById('quiz-reset-btn');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = `Reiniciar diagnóstico`;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar diagnóstico`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================
+    // REVELADO POR SCROLL (INTERSECTION OBSERVER)
+    // =========================================================
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function (s) { s.classList.add('in-view'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+
+    // =========================================================
+    // INICIALIZACIÓN SEGURA
+    // =========================================================
+    async function initArtifact() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.solarMode && solarModes[saved.solarMode]) appState.solarMode = saved.solarMode;
+            if (typeof saved.solarArea === 'number') appState.solarArea = saved.solarArea;
+            if (typeof saved.solarHsp === 'number') appState.solarHsp = saved.solarHsp;
+            if (typeof saved.windSpeed === 'number') appState.windSpeed = saved.windSpeed;
+            if (typeof saved.windDiam === 'number') appState.windDiam = saved.windDiam;
+            if (typeof saved.geoTemp === 'number') appState.geoTemp = saved.geoTemp;
+            if (typeof saved.geoFlow === 'number') appState.geoFlow = saved.geoFlow;
+            if (saved.bioRoute && bioRoutes[saved.bioRoute]) appState.bioRoute = saved.bioRoute;
+            if (typeof saved.matrixFilter === 'string') appState.matrixFilter = saved.matrixFilter;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          // Continuar con valores por defecto
+        }
+      }
+
+      // Sincronizar inputs restaurados
+      const sAreaS = document.getElementById('solar-area-slider');
+      const sAreaN = document.getElementById('solar-area-num');
+      const sHspS = document.getElementById('solar-hsp-slider');
+      const sHspN = document.getElementById('solar-hsp-num');
+      if (sAreaS) sAreaS.value = appState.solarArea;
+      if (sAreaN) sAreaN.value = appState.solarArea;
+      if (sHspS) sHspS.value = appState.solarHsp;
+      if (sHspN) sHspN.value = appState.solarHsp;
+
+      const wSpdS = document.getElementById('wind-speed-slider');
+      const wSpdN = document.getElementById('wind-speed-num');
+      const wDiaS = document.getElementById('wind-diam-slider');
+      const wDiaN = document.getElementById('wind-diam-num');
+      if (wSpdS) wSpdS.value = appState.windSpeed;
+      if (wSpdN) wSpdN.value = appState.windSpeed;
+      if (wDiaS) wDiaS.value = appState.windDiam;
+      if (wDiaN) wDiaN.value = appState.windDiam;
+
+      const gTmpS = document.getElementById('geo-temp-slider');
+      const gTmpN = document.getElementById('geo-temp-num');
+      const gFlwS = document.getElementById('geo-flow-slider');
+      const gFlwN = document.getElementById('geo-flow-num');
+      if (gTmpS) gTmpS.value = appState.geoTemp;
+      if (gTmpN) gTmpN.value = appState.geoTemp;
+      if (gFlwS) gFlwS.value = appState.geoFlow;
+      if (gFlwN) gFlwN.value = appState.geoFlow;
+
+      // Render inicial de los módulos
+      setSolarMode(appState.solarMode);
+      updateSolarCalc();
+      updateWindLab();
+      updateGeoLab();
+      setBioRoute(appState.bioRoute);
+      filterMatrix(appState.matrixFilter);
+      renderQuiz();
+      initScrollReveal();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initArtifact);
+  </script>
+</body>
+</html>
